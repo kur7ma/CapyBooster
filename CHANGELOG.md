@@ -8,6 +8,213 @@ heading. The updater shows those headings before it installs anything.
 
 ---
 
+## 5.8.0 - 24 December 2026
+
+**A new window: one button.** Press "Optimize" and the pack turns on the proven
+settings. Whatever has a cost is asked once, on one screen before the start: each
+item says what you get and what you pay. Everything there is off by default.
+
+**START.cmd opens the window at once.** The "window or console" question is gone. If
+you prefer the console, step by step, use the link on the first screen or
+`START.cmd expert`. The window itself now tells you about a new version and about
+games that will not start from Steam, with "Update" and "Fix the launch" right there.
+
+**The result names the settings.** It used to be one number, and nobody could tell
+where it came from. Now you see what was turned on just now, what was already on and
+what the pack left alone. A setting that was already in place no longer counts as
+turned on.
+
+**Everything that needs you now happens in the first minute.** The restore point,
+Tamper Protection and the restart are settled before the start. Then you see "The
+rest is automatic, you can step away", and no more questions follow. The pack can
+restart the PC itself if you ticked that: a one-minute countdown comes first, and
+you can cancel it. If the measurement program could not be downloaded, the pack
+applies the settings without it and tells you there will be no before-and-after
+comparison for games.
+
+**You can close everything unneeded before the start.** It makes the measurements
+more accurate. The pack shows a list of third-party programs and services, and you
+untick what you want to keep: it remembers that. The rest is closed by force, even
+with unsaved files, so save everything first. The pack starts the services again
+afterwards; the programs are yours to reopen. It does not touch Windows, drivers,
+the antivirus, anti-cheats and screen readers. This item is off at first. If a run
+was interrupted, the pack shows the warning and the list again when you continue it.
+
+**Settings one by one.** On the "Settings" tab each has one switch: turn it on and
+it is applied, turn it off and it goes back to how it was. Some settings need a
+restart, and the pack says so. The one exception is the NVIDIA profile for CS2: it
+goes back to factory settings. Settings are sorted into safe, your choice and
+risky. Service steps and whatever does not fit your PC are gone from there.
+
+**Simpler texts.** The descriptions of the settings, the questions and the report are
+rewritten in plain words.
+
+**The report tells you when there is no antivirus.** If none is working on the PC, the
+first card says so. And a game session turned on from an older pack folder is no longer
+called "not applied".
+
+**An old setting can stay as it is.** If the pack finds a leftover of an old tweak and
+you want to keep it, the link "Leave it as it is and stop asking" is under the
+question. Once you answer "no", the report no longer puts that finding in the headline.
+
+**The NVIDIA profile finds CS2 on any drive.** It used to look only in the usual Steam
+folder.
+
+**Other scripts in the pack folder no longer stop the launch.** The pack checks only
+its own files, and if something is wrong with them, the window says what happened.
+
+**Three window themes.** Blue, dark and light, switched with the dots at the top
+right. On the first start the window is light or dark, the same as Windows.
+
+**My games.** A small window that shows which games start through the pack, with a
+switch for each. Add a game from outside Steam by its file, by its shortcut, or
+pick it from the running ones. You decide how to open the window: an icon in
+Start, a right click on the desktop, a right click on the game itself. You can
+also turn on a second shortcut for games outside Steam. These are separate
+switches in Settings, all off at first. Steam games need none of this.
+
+**Games with anti-cheat are added only one by one.** The pack warns you first and
+waits for your consent, and it never adds Riot games such as Valorant. The answer
+"all" used to take such games too. This does not apply to CS2. If a game could not
+be checked, the pack asks too.
+
+**A "Wake Steam" button.** If Steam stayed paused after a failure and does not
+respond, the button appears in My games.
+
+**The pack notices when Windows has reset settings.** When you open it, it says what
+was lost after an update, and one button returns only what it named. It does not offer
+what you turned off in the pack yourself. Not every setting can be checked this way;
+about the others the pack stays silent. It checks nothing in the background.
+
+**Hints.** The pack tells you if the screen or the memory runs slower than it can,
+or if the graphics driver is a bit old, and shows where to fix it. It changes
+nothing here itself, and you can hide a hint you do not need.
+
+**A clearer console.** The same names and the same questions before the start, you
+see which step is running and how many there are, and a short summary at the end.
+Enter now starts the optimization: questions first, then Enter once more. Step by
+step is the P key.
+
+**"Undo everything" returns everything.** Windows tasks, the network, the disk, the
+NVIDIA profile and a few more things had to be returned one by one. Now one
+button does it, and if something cannot be returned, the pack names it and says
+why. The NVIDIA driver for CS2 goes back to factory settings, not to your earlier
+ones: the pack has no copy of them. If you had changed that profile yourself, set
+it up again. The window reminds you of this at the end, and of Tamper Protection
+if it is still off.
+
+**"Undo everything" can be run as many times as you like.** A second run in a row
+put the tweaks back and reported that everything was undone. A repeated run is
+now harmless, and it repairs the PCs where this already happened. While the pack is
+working in another window, the undo does not start.
+
+**What you undo stays undone.** After you return a setting to how it was, the next
+optimization leaves it alone until you turn it on yourself. The pack does not keep
+the answers of a finished run: next time it asks again.
+
+**What you turn off in Windows itself stays off too.** If you put back a setting with
+a cost right in Windows, the pack shows it as off. Before the start it asks about it
+again and says that it applied it before. The same happens if a Windows update reset it.
+For the antivirus and Hyper-V it knows after a restart. It turns Hyper-V off only when
+you tick Hyper-V itself, and when you untick one of the protections, the others stay as
+they were. The pack cannot see this for every setting.
+
+**Steam is not closed without a warning.** If Steam has to be closed to set up
+games, the pack says so beforehand. If it had no chance to warn you, it postpones
+that step and says why. While a Steam game is running, the game setup and the undo do
+not close it and ask you to close the game first. After "Undo everything" the pack
+opens Steam again if it was the one that closed it.
+
+**The pack waits for the restart.** If some steps are postponed until a restart, the
+window offers to restart the PC instead of starting over. Postponed steps are no
+longer lost. Until the run is finished, the settings and My games are closed,
+otherwise the pack would finish it with your old answers. If you do not want to
+finish it, press "Do not finish": what is already on stays on, and the settings
+open at once.
+
+**Undoing one setting brings back what was there before the pack.** After a step
+had been applied twice, a revert returned the values of the previous run, not the
+original ones. And if a revert did not work (Steam not closed, a tool missing),
+the step no longer counts as reverted: the pack says what went wrong. If you had
+switched the hypervisor start off before the pack, it stays off after the undo.
+
+**Game mode lasts until the game ends.** It used to stop as soon as the launcher
+closed. Now it waits until every program from the game folder is closed. If the
+launcher stays open, Steam and the services stay paused too.
+
+**The antivirus really turns off.** If you chose this item, the pack used to open
+Windows settings and stop there. Now it waits for you to turn off Tamper
+Protection, checks that and turns the antivirus off. Sometimes it goes off only
+after a restart. If it did not work, the pack says so.
+
+**The English version asks in English.** Questions inside the steps used to be in
+Russian.
+
+**Traces of old tweaks now say what they affect** and what a fix changes.
+
+**The classic right-click menu works again.** After the November update of Windows
+11 the old way stopped working. The pack has added the new one and offers the step
+again if you had already applied it. Microsoft does not support this method, so on
+some builds the menu may stay the new one.
+
+**The regular Windows 11 menu comes back.** No revert removed the old
+right-click menu that the pack turns on.
+
+**"No" means "no".** If a restore point could not be created and you refused to
+go on without one, the run stops. The pack names the reason and offers to go on
+without one at the next start. In step-by-step mode a stray key no longer runs the
+step: the pack asks again. The protection of DirectX 12 games is
+turned off only if you ticked that item yourself.
+
+**Games in folders with brackets start through the wrapper.** A library such as
+"Games [SSD]" kept the game from starting. Options such as "-language:english"
+now reach the game whole. Your own launch file with a similar name is no longer
+taken for the pack's wrapper. If the brackets are in the path to the pack itself,
+it says so at once and asks you to rename the folder.
+
+**The wrapper recognises its own game.** When a game restarted itself, the
+wrapper could take another program with the same name for it.
+
+**Steam opens with normal rights after the game setup.** The pack used to start
+it as administrator, and every game then ran that way too.
+
+**Laptops: the on-battery mode stays yours.** The pack's power plan changed it
+as well, although it promised not to: the laptop did not go to sleep by itself
+and drained faster. To fix a plan that already exists, apply the power step once
+more.
+
+**Back-to-back measurements no longer disturb each other.** The window had no
+time to go to sleep when the next measurement began at once, and such
+measurements took a few seconds longer.
+
+**The long core selection shows its progress.** The bar stood still for up to
+ten minutes; now you see how many options have been checked.
+
+**Another Windows account.** If the rights were given with another user's password,
+the pack says at once whose personal settings will change and asks you to open it
+yourself after the restart: it used to promise to open and did not.
+
+**The NVIDIA driver setting is offered only on a PC with an NVIDIA card.**
+
+**The system check gives no useless advice.** It no longer suggests a
+measurement where it would show nothing, or turning off an antivirus that does
+not respond. Ryzen AI and Core Ultra 200 processors get no false warnings.
+
+**A cleaner diagnostics archive.** The user and computer names are replaced in
+every text file of the archive; some files used to be skipped. Passwords from game
+launch options do not get into the archive.
+
+**A failed update can be repeated.** If a file was in use, the pack considered
+itself updated after the failure. Now it first checks that every file is free,
+and offers the update again. A window that
+stayed open during the update starts nothing and asks you to open it again.
+
+**Safer.** Tasks that run with system rights start code only from a folder that
+ordinary programs cannot write to. A task from an earlier version is moved by
+itself on the first start.
+
+---
+
 ## 5.7.9 - 17 November 2026
 
 **The Steam wrapper window no longer sits on the taskbar.** On Windows 11 the
