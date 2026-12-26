@@ -8,6 +8,88 @@ heading. The updater shows those headings before it installs anything.
 
 ---
 
+## 6.0.0 - 26 December 2026
+
+**CapyBooster can be installed into Windows.** It appears in Start and in the list of
+apps, and you can delete the folder from your downloads. Settings, the copies for going
+back, your games and the game profiles you added yourself move with it. The offer comes
+once, nothing is installed by itself.
+The price: other users of this PC will be able to read the reports in the program folder.
+The pack still works from a plain folder as before.
+
+**The pack checks the old folder for you.** If a game still points to it, the program
+names the game and offers to fix it. If your own files are in there, it says so too. "You
+can delete the folder" appears after this check.
+
+**Uninstall from the Windows list of apps.** Choose: put everything back first, or keep
+the settings and remove the program alone. Games start from Steam either way. The copy for
+going back stays on the PC: download CapyBooster again and it can restore the settings.
+Your own files in the program folder are not deleted. The exception: the `results` and
+`backups` folders inside it are deleted whole, so copy your reports first.
+
+**Updates are signed now.** If somebody swapped the archive or it is damaged, it does not
+install, and the window names the reason. This covers the archive the program downloads
+itself. A folder you unpacked yourself is not checked. If an update breaks off halfway, the previous
+files come back.
+
+**The "Bring back the previous version" button.** The previous version is kept until the
+new one has opened and looked at your PC. If it does not open, you can bring the old one back. The
+program does not offer the version you went back from again: it waits for the next one, and
+an "Install it anyway" button stays.
+"Undo everything" deletes the copy of the previous version too, for all folders with the pack.
+
+**Buttons in the advice.** A button next to the advice opens the right Windows screen or
+the maker's page, or restarts the PC straight into the BIOS. Before the restart the program
+asks you, and tells you what to save and where to find your recovery key.
+
+**The "Drivers and BIOS" tab.** It shows the driver versions of your graphics card,
+chipset, network and Bluetooth, the BIOS version and the monitor's refresh rate. The
+buttons lead to official pages, you download and install yourself. The program does not
+say whether there is a newer version: there is no reliable source.
+
+**No black windows.** At the start you see a small window, "Opening CapyBooster…", then
+the big one. A link in the details shows the console during the setup. If the window does
+not open, you see the reason and an "Open in the console" button. The step-by-step setup is
+still there: `START.cmd expert`. A black window still flashes for a second when you start
+from the folder, sign in after a restart, start a game from Steam or use the right-click
+menu or the taskbar icon.
+
+**"Stop after this step".** The program finishes the current step and stops. You can then
+continue or leave it. If you close the window in the middle of the setup, it asks what to
+do.
+
+**Blocking drivers from Windows is now a question.** The pack used to turn it on by itself.
+The price: you install the driver for a new printer or camera yourself. So it is off at
+first. If you turned it on earlier, it stays, and you can turn it off in Settings.
+
+**CapyBooster on the right-click menu.** "Open CapyBooster" on the desktop, and commands on
+the taskbar icon: My games, Drivers and BIOS, Settings. These are two new switches, both
+off at first. The commands on the icon come only with the installed program.
+
+**"Undo everything" is more exact.** It no longer says "not everything came back" because
+of a healthy disk. If the record of a step is lost, it names the step. Two hidden power
+settings are hidden again.
+
+**The first start on a new PC is faster.** The window could take several minutes to open,
+with an empty console all that time. If the first look at the PC takes too long, the program
+tries once more and does not start the setup blind.
+
+**"No" to the restore point question means no.** If you did not agree to go on without a
+restore point and no step has run yet, the window says so: the setup did not start. It used
+to say that almost everything was done.
+
+**"Memory cleanup" no longer turns on by itself.** The window used to promise that memory is
+freed before a game, but that only happened if you started the cleanup by hand. Now it says
+so, and the setting turns on only when you choose it.
+
+**Turning the antivirus off: clearer what is going on.** If Tamper Protection is still on,
+the window says so instead of silently asking again. If you turned it back on later and the
+antivirus works again, the check shows it. The description now says that the antivirus
+process stays in memory, although it does not check files.
+
+**Small things.** On an English Windows the log no longer shows question marks instead of
+text. The switches follow the screen reader and voice control.
+
 ## 5.8.0 - 24 December 2026
 
 **A new window: one button.** Press "Optimize" and the pack turns on the proven

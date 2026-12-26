@@ -22,60 +22,146 @@
   <a href="https://github.com/kur7ma/CapyBooster/releases/latest/download/CapyBooster-latest.zip"><img src="https://img.shields.io/badge/Download-CapyBooster--latest.zip-2ea44f?style=for-the-badge" alt="Download CapyBooster-latest.zip"></a>
 </p>
 
-CapyBooster tunes Windows for competitive games one step at a time. After each
-group of changes it measures how fast the system responds and prints the
-verdict, including "no difference we can measure". It is plain PowerShell, and
-one click undoes everything it did.
+CapyBooster tunes Windows for games. You press one button, and it turns on the
+settings that suit your PC and keep Windows protection as it is. It asks about the
+rest once, before the start, with the gain and the cost next to each setting. Then
+it measures how evenly the PC responds and tells you, even when there is no
+difference.
+
+It is free, written in PowerShell, and it saves the old values before a change
+([one exception](#undo)). We do not promise you FPS: check the result in your own
+games.
+
+<p align="center">
+  <img src="assets/window-en.gif" width="844"
+       alt="The CapyBooster window: the Optimize button, the questions before the start,
+            the run, the results, the settings and the drivers page">
+  <br>
+  <sub>The window of the pack with the data of a made-up PC. Nothing was applied during the recording.</sub>
+</p>
 
 ## Download and run
 
-1. Download [CapyBooster-latest.zip](https://github.com/kur7ma/CapyBooster/releases/latest/download/CapyBooster-latest.zip).
+1. Download
+   [CapyBooster-latest.zip](https://github.com/kur7ma/CapyBooster/releases/latest/download/CapyBooster-latest.zip).
 2. Optional, one minute: [check that the file is ours](#verify-your-download).
-3. Unpack the **whole** archive into any folder. It will not run from inside the zip.
-4. Run **START.cmd** and accept the administrator prompt.
+3. Unpack the **whole** archive into any folder without square brackets in its path.
+   It will not run from inside the zip.
+4. Run **START.cmd** and accept the administrator prompt. A black window flashes for
+   a second, then you see "Opening CapyBooster…" and the main window.
+5. Press **Optimize**, tick what you want from the list and press **Start**. Not
+   sure? Tick nothing.
 
-The wizard asks for a language, checks the system, creates a restore point and
-leads you through the steps in six groups: preparation, OS, CPU, GPU, game,
-wrap-up. At each step you choose: Enter runs it, `s` skips it, `p` shows what it
-would change, `a` finishes the rest unattended. A step that needs a reboot asks
-first, even in unattended mode, and the wizard picks up where it stopped after
-you sign in again.
+The pack creates a restore point, copies your current settings and asks nothing
+after that. The one exception is Defender: if you ticked it, the pack asks you at
+the very start to turn off Tamper Protection. The run takes 5 to 15 minutes. The
+screen may flicker while the pack looks for the best core for the graphics card.
+
+Changed your mind halfway? Press **Stop after this step**. The pack finishes the
+current step and stops, and you decide whether to continue later.
+
+Some settings need a restart. You choose before the start whether the pack may
+restart the PC by itself, with a minute to cancel. After you sign in, it opens again
+and finishes.
+
+**For advanced users:** `START.cmd expert` opens the same settings in the console.
+Press `p` there to go step by step: you can preview each step, skip it or run it.
+
+> [!NOTE]
+> We have not started real Steam games with 6.0.0 yet: automatic tests on made-up
+> games covered installing, uninstalling and starting games. If something fails for you,
+> [open an issue](https://github.com/kur7ma/CapyBooster/issues).
+
+## Installing into Windows and uninstalling
+
+The pack runs from the folder you unpacked it into. If you want it in the Start menu
+and in the list of apps, install it: the window offers this once, and after that the
+button stays in Settings. It installs nothing by itself.
+
+* **What moves:** settings, the copies for going back, measurements, the list of
+  games and the game profiles you added yourself. The program goes to
+  `%ProgramFiles%\CapyBooster\app`.
+* **The price:** other users of this PC will be able to read the reports in the
+  program folder.
+* **The old folder** stays where it is. The pack checks whether a game still points
+  to it and whether it holds files of yours, and only then says that you can delete
+  it.
+
+You uninstall it from the Windows list of apps or in the Settings of the pack. There
+are two ways:
+
+* **"Put everything back first".** Windows and the games get their old settings
+  back, then the program and the "My games" list go. The exceptions are the same as
+  under [Undo](#undo). If not everything came back, the program stays.
+* **"Keep the settings, uninstall only the program".** The pack takes off what does
+  not work without it: game mode, separate cores, starting Steam games through the
+  pack, the "My games" icon, game shortcuts, right-click entries, the task that
+  checks interrupts and memory cleanup. The copies for going back stay on the PC.
+  Download CapyBooster again, and it can restore the rest.
+
+Reports and measurements are deleted with the program, and so is anything you put
+into their `results` folder yourself. The window offers to open the reports folder
+before that. Your files elsewhere in the program folder stay, except in `backups`:
+the pack treats that folder as its own too.
 
 ## What you get
 
-* **26 modules, 142 tweak cards.** A card says what the tweak touches, how sure
-  we are (`measured`, `likely`, `disputed`), what effect to expect and what you
-  pay for it. The wizard prints the cost before it asks.
-* **A measurement after every group**, three runs per point. Among the verdicts
-  you will see:
-  * lateness went down, or went up;
-  * indistinguishable: the change is smaller than the spread between the runs;
-  * not comparable: between the two runs SMT was switched in the BIOS, or one
-    of them ran on battery.
-
-  On a machine so quiet that the instrument resolves nothing, the pack skips the
-  synthetic measurements and tells you why.
-* **Your games by name.** Profiles for Counter-Strike 2, Valorant, Apex Legends
-  and Delta Force. The pack finds what you have installed and gives priority to
-  the game's real executable.
-* **NVIDIA and AMD Radeon** driver profiles, and a CPU/GPU power split on laptops.
-* **Three experiments** measure whether a popular tweak helps on your machine:
+* **40 settings with a switch each.** For *Safe* settings the window shows what you
+  gain, for *Your choice* and *Risky* (weaker Windows protection) what you pay.
+  Point at a setting to read the other half. The fourth group, *Quick access*, holds
+  icons and menu entries. You see only the settings that fit your PC.
+* **A measurement before and after**, three runs per point. The Results tab says
+  *better*, *worse*, *no visible difference*, *unclear, measure again* or *cannot
+  compare*, for example when one of the two runs was on battery. On a PC so quiet
+  that the instrument resolves nothing, the pack skips these measurements and tells
+  you why.
+* **My games.** A list of the games that start in game mode and on their own cores,
+  if you turned those settings on. Installed Steam games appear by themselves. You
+  add others by file, by shortcut or from the running programs.
+* **Profiles** for Counter-Strike 2, Valorant, Apex Legends and Delta Force: the
+  pack finds the installed game and gives priority to its real executable.
+* **Driver settings** for NVIDIA cards, only in CS2, and for AMD Radeon, in every
+  game.
+* **A look after Windows updates.** When you open the pack, it names the settings
+  that an update turned off and brings them back with one button. It cannot check
+  all of them, and it does not watch in the background.
+* **Tips with buttons.** A screen or memory that runs slower than it can, a graphics
+  driver that is too old: the pack tells you, and a button opens the right Windows
+  screen or the maker's page. For memory it restarts the PC straight into the BIOS,
+  if the PC can do that. First the pack asks you and reminds you what to save and
+  where to find the recovery key.
+* **The "Drivers and BIOS" tab.** Driver versions of the graphics card, chipset,
+  network and Bluetooth, the BIOS version, the refresh rate of the monitor and
+  buttons to the official pages. You download and install yourself. The pack does
+  not know whether there is a newer version and does not guess.
+* **An HTML report.** For each tweak it says what the tweak touches, what to expect
+  and how sure we are (`measured`, `likely`, `disputed`, `unknown`). The undo
+  command is next to every applied module. The pack has 163 of these tweak cards:
+  158 in 33 modules and 5 in the experiments.
+* **Three experiments** to run by hand if you want to test a popular tweak yourself:
   TimerTool, turning off multiplane overlay, turning off memory compression.
-* **A check of its own work.** `verify.ps1` reads the live system, so it notices
-  a setting that a driver update reset or that you changed by hand.
-* **An HTML report** with the undo command next to every module.
+
+Two settings used to turn on by themselves and now wait for your decision:
+
+* **Stopping Windows from installing drivers.** It keeps an update from resetting
+  your graphics card settings. The price: you install the driver for a new printer
+  or camera yourself.
+* **Memory cleanup.** It runs only when you start it, the PC is slower for the first
+  seconds after it, and we have not proven any benefit in games.
+
+If you used an earlier version, both stay on until you turn them off.
 
 ## Popular tweaks get refused, with the reason
 
-The report lists 22 popular tweaks the pack leaves alone, each with a reason.
-Eight of them:
+The report lists 22 popular tweaks the pack leaves alone, each with a reason. Eight
+of them:
 
 | Refused | Why |
 |---|---|
 | Turning off UAC | On Windows 11 it breaks Store apps, Settings, Terminal and Start menu search |
-| A global 1 ms timer | Timer resolution has been per-process since Windows 10 2004 |
+| A timer held at maximum all the time | It skews every measurement; the pack has a precise timer that runs only during a game and only if you turn it on |
 | ISLC and resident memory cleaners | The standby list is a file cache, not garbage |
-| Deleting services | You get them back only by repairing Windows; the pack changes the startup type and nothing else |
+| Deleting services | You get them back only by repairing Windows; the pack changes how they start and deletes none |
 | Killing Windows Update | Defender stops getting new definitions along with it |
 | Nagle and TCP tweaks | Game traffic runs over UDP, where Nagle does not apply |
 | Removing built-in apps | An app you never open does not use the CPU |
@@ -83,90 +169,158 @@ Eight of them:
 
 ## Verify your download
 
-Check the archive before you run it:
+Every release carries a `SHA256SUMS` file, and GitHub shows the SHA-256 next to each
+file. In PowerShell, in the folder with the archive:
 
-1. **Checksum.** Every release carries a `SHA256SUMS` file, and GitHub shows the
-   SHA-256 next to each file. In PowerShell, in the folder with the archive:
+```powershell
+Get-FileHash .\CapyBooster-latest.zip -Algorithm SHA256
+```
 
-   ```powershell
-   Get-FileHash .\CapyBooster-latest.zip -Algorithm SHA256
-   ```
+The result must match the first line of `SHA256SUMS`, every character. In Git Bash
+or on Linux: `sha256sum -c --ignore-missing SHA256SUMS`.
 
-   The result must match the first line of `SHA256SUMS`, every character. In Git
-   Bash or on Linux: `sha256sum -c --ignore-missing SHA256SUMS`.
-2. **VirusTotal.** The notes of each release link the scan of that exact archive.
-   For 5.6.5, none of the 65 engines found anything:
-   [scan report](https://www.virustotal.com/gui/file/4560ed11b192e5c9a6de30d498cfe0b5b003cd64c06144c7a9d24bac3bc0c38f).
+The archive has no publisher signature that Windows recognises, so Windows may say
+the publisher is unknown. The checksum confirms your first download, and the pack
+checks [later updates](#updating-and-language) itself.
 
-The 5.6.6 archive holds 189 files, all of them text: PowerShell scripts,
-settings in JSON, NVIDIA profiles and documentation. You will find no .exe or
-.dll in it. Two small helpers, a game launcher and a timing benchmark, come as
-C# source in the same archive, and the pack builds them on your PC when a step
-needs them.
+### What is inside
 
-The archive carries no digital signature, so Windows may say the publisher is
-unknown. The checksum is how you confirm the file.
+The 6.0.0 archive holds 270 files. 263 of them are
+text you can read: PowerShell scripts, settings, documentation and the C# source of
+two small helpers, a game launcher and a timing benchmark. The pack builds those two
+on your PC when it needs them. One more file is the icon of the program.
+
+The other six files belong to three programs by other authors. We ship them
+unchanged so that the pack also works where GitHub does not open:
+
+| Program in `tools` | What the pack needs it for | Compare it with | Signature |
+|---|---|---|---|
+| PresentMon 2.5.1 by Intel | measuring frame times | [the author's release](https://github.com/GameTechDev/PresentMon/releases/tag/v2.5.1) | Intel Corporation |
+| GoInterruptPolicy 1.9.0 by spddl | viewing and editing interrupts by hand, optional | [the author's release](https://github.com/spddl/GoInterruptPolicy/releases/tag/v1.9.0) | none |
+| NVIDIA Profile Inspector 3.0.2.1 by Orbmu2k | the CS2 driver profile, NVIDIA cards only | [the author's release](https://github.com/Orbmu2k/nvidiaProfileInspector/releases/tag/v3.0.2.1) | none |
+
+To check them yourself, run this in the unpacked folder:
+
+```powershell
+Get-ChildItem .\tools -Recurse -Filter *.exe | Get-FileHash -Algorithm SHA256 | Format-List Path, Hash
+```
+
+For the first two, GitHub shows the same SHA-256 on the author's page. The third
+author publishes a zip, so unpack it and compare the program inside. You should see:
+
+```
+PresentMon-2.5.1-x64.exe      9BEC3083069F58F911E6A512F4806DB51A27BD096103087BC1D05EF54C80A191
+GoInterruptPolicy.exe         2FA5D9467FE7BAAB9BD88274B8ABB66E21489DBDB99DD7BE38C7AC36DF093B91
+nvidiaProfileInspector.exe    1EBD8129B3C564BF226291FB3344819FD59668066F0C5E03334A69A04A62859E
+```
+
+Their licenses are in `tools\THIRD-PARTY-LICENSES.txt`.
 
 ## What stays on your PC
 
-* No service, driver or tray program. When the wizard finishes, nothing of it
-  keeps running.
-* Scheduled tasks carry the CapyBooster name: a one-time task that resumes the
-  wizard after a reboot and, if you take the memory step, a task without a
-  schedule that runs only when you start it before a game, with one command or
-  your own shortcut. The interrupt module
-  can add a task that reapplies its layout at sign-in, but only if you ask for
-  it by hand.
-* Network: the update check asks this repository for the latest version;
-  `START.cmd -NoUpdateCheck` keeps the wizard offline. The tools step asks before
-  it downloads PresentMon (Intel), GoInterruptPolicy and, on NVIDIA cards, NVIDIA
-  Profile Inspector from their official GitHub releases. Each one is pinned to a
-  version and checked against a stored SHA-256.
-* No telemetry. The diagnostics archive stays on your PC until you send it, and
-  it masks your account name, PC name, Steam account numbers and organization
-  domain.
+* No service, driver or tray program. Once the setup is done and you close the
+  window, only what is listed below can run.
+* Up to four scheduled tasks, all with CapyBooster in the name:
+  * one comes with the *Safe* interrupt setting. At every sign-in it checks the
+    interrupt layout without a window, puts it back if a driver update reset it, and
+    exits;
+  * a one-time task continues the run after a restart;
+  * one frees memory, if the cleanup is on. It has no schedule and runs only when
+    you start it yourself, with a command or your own shortcut;
+  * one runs game mode when you start a game through the pack, if you turned game
+    mode on. It has no schedule either.
+* A small launcher runs next to a game that you start through the pack and closes
+  together with it. For Steam games the pack writes it into the launch options.
+* Icons and right-click entries, only if you turned them on.
+* Copies of your old settings in the pack folder and in `%ProgramData%\CapyBooster`,
+  and the scripts of the tasks in `%ProgramFiles%\CapyBooster`. The program itself
+  is there too if you installed it, and the previous version until the new one
+  opens.
+
+The pack goes online for two things. At the start it asks this repository for the
+latest version and downloads it if you agree; `START.cmd -NoUpdateCheck` turns this
+check off. If one of the three programs is missing from `tools`, it downloads the
+same version from the author's GitHub release and deletes the file if the SHA-256
+does not match. The buttons to the makers' pages open in your browser.
+
+There is no telemetry. The diagnostics archive stays on your PC until you send it.
+It masks your account name, PC name, Steam account numbers and organization domain,
+with
+[an exception for short and common names](FAQ.md#how-do-i-collect-a-diagnostics-archive).
 
 ## Undo
 
-* A system restore point before the run.
-* Every module saves the old values before it writes, in the pack folder and in
-  a machine-wide store, so deleting the folder keeps your way back.
-* `UNDO.cmd` returns the system to where it was before the pack ever ran.
-  `START.cmd undo -Preview` prints the plan and changes nothing.
+* **One setting:** turn its switch off in Settings and press Apply.
+* **Everything:** "Undo everything" on the Results tab, or `UNDO.cmd` next to
+  `START.cmd`. `START.cmd undo -Preview` prints the plan and changes nothing. You
+  cannot stop an undo halfway.
+* Every module saves the old values before it writes, in the pack folder and in a
+  machine-wide store, so deleting the folder keeps your way back.
+* One exception: the pack keeps no copy of your NVIDIA settings for CS2. They go
+  back to the factory ones, even if you had changed them yourself before.
+* If you turned off Tamper Protection for the Defender setting, turn it back on
+  yourself. Windows lets only a person do that.
+* A system restore point is the fallback. If Windows cannot create one, the pack
+  says so and starts only if you agree to go on without it.
 
 ## Requirements
 
 * Windows 11 24H2 (build 26100) or newer is what the pack is tuned on.
-* Windows 10 works. The wizard warns you at the start and skips the settings that
-  exist only in Windows 11. Versions 5.6.1 and 5.6.4 fixed problems found on
-  Windows 10.
+* Windows 10 works. Settings that exist only in Windows 11 do not appear there.
 * Administrator rights.
 * Windows PowerShell 5.1, which ships with Windows. Nothing to install.
 
 ## Anti-cheat
 
-The pack never touches Secure Boot or TPM, which FACEIT AC and Easy Anti-Cheat
-need. Valorant is the exception: Vanguard needs memory integrity, so if Valorant
-is installed, the wizard warns you before the step that turns it off. Skip that
-step if you play Valorant.
+The pack leaves Secure Boot and TPM alone. Two *Risky* settings can stop Valorant
+and FACEIT games from starting: "Turn off kernel protection (VBS)" and "Turn off CPU
+protections". The pack does not touch either unless you tick it, and the window says
+this next to the switch. Leave them alone if you play there.
+
+Anti-cheat developers do not promise that starting a game through another program is
+allowed. We found no direct ban on it, but we cannot guarantee you will not be
+penalised. The window recognises Easy Anti-Cheat and BattlEye and warns you before
+it adds such a game to "My games". It does not recognise other anti-cheats, and the
+pack adds CS2 without asking. Riot games cannot be added at all.
 
 ## Updating and language
 
-The wizard checks for a new version at start, shows what changed and updates the
-folder in place. Your measurements, backups and progress stay.
+At the start the pack checks for a new version, shows what changed and, if you
+agree, updates itself in place. Your measurements, saved settings and progress stay.
 
-English and Russian. The wizard picks the language of your Windows and remembers
-your choice; `START.cmd -Lang en` switches it later. Detailed output inside
-modules stays Russian and is hidden unless you ask for it.
+Updates are signed. Before it replaces any files, the pack checks the signature, the
+size and the SHA-256. It does not install a swapped or damaged archive, and the
+window names the reason. If the copying breaks off, the previous files come back.
+
+The previous version is kept only until the new one opens for the first time or
+finishes a setup in the console. It does not open? Press "Bring back the previous
+version". Once the new one has opened, the previous one is gone, even if something
+in the new one works badly.
+
+After you go back, the pack waits for the next version and does not offer this one
+again. "Install it anyway" still installs it.
+
+This covers updates that the pack downloads itself, starting with 6.0.0. The updater
+from 5.8.0 is the one that brings you to 6.0.0: it checks no signature and keeps no
+previous version, so the button cannot take you from 6.0.0 back to 5.8.0.
+
+You can also update the installed copy from a folder where you unpacked a newer
+archive. The pack then checks no signature and keeps no previous version, so [check
+the archive](#verify-your-download) yourself first.
+
+The window speaks English and Russian and follows the language of your Windows.
+`START.cmd -Lang en` switches it, and the pack remembers the choice. Detailed output
+inside modules stays Russian and is hidden unless you ask for it.
 
 ## Questions, results, bugs
 
-* [FAQ](FAQ.md): how a run goes, "indistinguishable", undoing one module.
+* [FAQ](FAQ.md): installing and uninstalling, "no visible difference", undoing one
+  module.
 * [Discussions → Results](https://github.com/kur7ma/CapyBooster/discussions/categories/results):
   bring your measurements. Reports from other machines produced most of the
   [changelog](CHANGELOG.md).
 * [Issues](https://github.com/kur7ma/CapyBooster/issues): something got worse.
-  `START.cmd` collects a diagnostics archive for you to attach.
+  Attach a [diagnostics archive](FAQ.md#how-do-i-collect-a-diagnostics-archive).
 * [SECURITY.md](SECURITY.md): how to report a security problem privately.
 
 MIT license.

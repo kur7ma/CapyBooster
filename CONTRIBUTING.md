@@ -24,7 +24,7 @@ proposal, and it says nothing about the person who made it.
 * New interface strings go into **both** `lang\ru.json` and `lang\en.json`.
   A gate checks that the key sets match exactly.
 * A step that **requires** something — a piece of hardware, a driver, a tool,
-  an installed game — must declare `Applicable` in the wizard's step table, so
+  an installed game — must declare `Applicable` in the step table of `capybooster.ps1`, so
   that it disappears on machines where it would be pointless. A step with no
   requirement must **not** declare one: a gate that always returns true is
   noise, and the next reader will hunt for the condition behind it. Either way,
@@ -67,7 +67,7 @@ updates from a two-month-old version.
 * Новые строки интерфейса кладутся **и** в `lang\ru.json`, **и** в
   `lang\en.json`. Ворота проверяют, что наборы ключей совпадают ровно.
 * Шаг, которому что-то **требуется** — железо, драйвер, утилита, установленная
-  игра, — обязан объявить `Applicable` в таблице шагов мастера, чтобы исчезать
+  игра, — обязан объявить `Applicable` в таблице шагов в `capybooster.ps1`, чтобы исчезать
   на машинах, где он бессмыслен. Шаг без требований объявлять `Applicable`
   **не** должен: условие, которое всегда истинно, — это шум, и следующий
   читатель будет искать за ним смысл. И в том, и в другом случае причина
