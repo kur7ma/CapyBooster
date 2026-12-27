@@ -3,7 +3,7 @@
 [Русский](FAQ.ru.md) · [README](README.md) · [Changelog](CHANGELOG.md)
 
 Most questions here came from reports, logs people sent and complaints that
-something got worse. The rest cover what changed in 6.0.0.
+something got worse. The rest cover what changed in 6.0.0 and later.
 
 ---
 
@@ -14,7 +14,7 @@ something got worse. The rest cover what changed in 6.0.0.
 No. Windows PowerShell 5.1 ships with Windows and is all this pack uses. Three
 programs by other authors are already in the archive, in the `tools` folder:
 PresentMon for frame times, GoInterruptPolicy for viewing interrupts by hand and
-NVIDIA Profile Inspector for the CS2 driver profile. The
+NVIDIA Profile Inspector for viewing NVIDIA driver profiles. The
 [README](README.md#what-is-inside) says where they come from and how to check them.
 If one of them is missing, the pack downloads the same version from the author's
 GitHub release and checks its SHA-256.
@@ -48,8 +48,8 @@ its name, so each one is a trade you make:
 Before a run the pack creates a system restore point and exports the registry
 branches it touches. Every module also saves the old values before it writes, in the
 pack folder and in a machine-wide store, so deleting the pack folder leaves your
-undo path intact. The NVIDIA settings for CS2 are the exception, see
-[below](#how-do-i-undo-everything).
+undo path intact. The NVIDIA settings for CS2 from version 6.0.0 and older are the
+exception, see [below](#how-do-i-undo-everything).
 
 On a work machine, look at three settings before you tick them. "Turn off kernel
 protection (VBS)" and "Turn off virtual machines" stop WSL2 and Docker. With
@@ -362,8 +362,9 @@ pack. `START.cmd undo -Preview` shows the plan without touching anything.
 
 Three things to know:
 
-* The NVIDIA settings for CS2 go back to the factory ones, not to your own: the pack
-  keeps no copy of them.
+* If version 6.0.0 or older switched on the NVIDIA settings for CS2, they go back to the
+  factory ones, not to your own: those versions did not save them. From 6.1.0 on you get
+  your own back.
 * If you turned off Tamper Protection for the Defender setting, turn it back on
   yourself in Windows Security.
 * If you pinned the CapyBooster or "My games" icon to the taskbar, you unpin it
@@ -433,6 +434,8 @@ see the table in the [README](README.md#popular-tweaks-get-refused-with-the-reas
 
 None, unless you send it yourself. The pack goes online for two things: it checks
 for its own updates and downloads one of the three programs if its file is missing.
+The icon next to the clock asks about a new version only if you turned that on in its
+menu.
 The HTML report loads no external resources and opens offline.
 
 Buttons such as "Driver page" open the maker's site in your browser. The pack does

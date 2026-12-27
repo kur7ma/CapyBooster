@@ -68,8 +68,10 @@ and finishes.
 Press `p` there to go step by step: you can preview each step, skip it or run it.
 
 > [!NOTE]
-> We have not started real Steam games with 6.0.0 yet: automatic tests on made-up
-> games covered installing, uninstalling and starting games. If something fails for you,
+> We have not started real Steam games with 6.0.0 or 6.1.0 yet: automatic tests on
+> made-up games covered installing, uninstalling and starting games. Of the NVIDIA
+> settings, two are tested on a real card, an RTX 3080. The clean driver install is not
+> tested on a real PC yet. If something fails for you,
 > [open an issue](https://github.com/kur7ma/CapyBooster/issues).
 
 ## Installing into Windows and uninstalling
@@ -106,7 +108,7 @@ the pack treats that folder as its own too.
 
 ## What you get
 
-* **40 settings with a switch each.** For *Safe* settings the window shows what you
+* **42 settings with a switch each.** For *Safe* settings the window shows what you
   gain, for *Your choice* and *Risky* (weaker Windows protection) what you pay.
   Point at a setting to read the other half. The fourth group, *Quick access*, holds
   icons and menu entries. You see only the settings that fit your PC.
@@ -120,11 +122,22 @@ the pack treats that folder as its own too.
   add others by file, by shortcut or from the running programs.
 * **Profiles** for Counter-Strike 2, Valorant, Apex Legends and Delta Force: the
   pack finds the installed game and gives priority to its real executable.
-* **Driver settings** for NVIDIA cards, only in CS2, and for AMD Radeon, in every
-  game.
+* **Driver settings.** For AMD Radeon a switch turns them on, in every game. For NVIDIA
+  a switch changes five settings in CS2, and on the "Drivers and BIOS" tab you can choose
+  fourteen more: a frame limit, vertical sync, the shader cache and others. Everything
+  there starts at "Leave alone".
 * **A look after Windows updates.** When you open the pack, it names the settings
   that an update turned off and brings them back with one button. It cannot check
-  all of them, and it does not watch in the background.
+  all of them. It watches in the background only if you turned on the icon next to the
+  clock or the check at Windows sign-in. Both need the installed program.
+* **"Apply again".** You can write one setting, or all that are on, once more without
+  switching them off. Changes you made in Windows since then are overwritten: the button
+  for all of them lists those it can notice first, but it cannot notice all. If an old version of the pack wrote a setting and there is a new
+  one, the window offers to update it.
+* **An icon next to the clock.** It shows whether the settings are in place and whether a
+  game started through the pack is running, and it opens your games and the pack. Off at first, only for the
+  installed program. The price: up to 115 MB of memory. Not tested with FACEIT or
+  Vanguard.
 * **Tips with buttons.** A screen or memory that runs slower than it can, a graphics
   driver that is too old: the pack tells you, and a button opens the right Windows
   screen or the maker's page. For memory it restarts the PC straight into the BIOS,
@@ -132,12 +145,14 @@ the pack treats that folder as its own too.
   where to find the recovery key.
 * **The "Drivers and BIOS" tab.** Driver versions of the graphics card, chipset,
   network and Bluetooth, the BIOS version, the refresh rate of the monitor and
-  buttons to the official pages. You download and install yourself. The pack does
-  not know whether there is a newer version and does not guess.
+  buttons to the official pages. You download the files yourself. The pack does
+  not know whether there is a newer version and does not guess. It can install a
+  downloaded NVIDIA driver without the extra parts: it checks the signature, you tick
+  what you need, and the NVIDIA installer opens.
 * **An HTML report.** For each tweak it says what the tweak touches, what to expect
   and how sure we are (`measured`, `likely`, `disputed`, `unknown`). The undo
-  command is next to every applied module. The pack has 163 of these tweak cards:
-  158 in 33 modules and 5 in the experiments.
+  command is next to every applied module. The pack has 176 of these tweak cards:
+  171 in 34 modules and 5 in the experiments.
 * **Three experiments** to run by hand if you want to test a popular tweak yourself:
   TimerTool, turning off multiplane overlay, turning off memory compression.
 
@@ -185,7 +200,7 @@ checks [later updates](#updating-and-language) itself.
 
 ### What is inside
 
-The 6.0.0 archive holds 270 files. 263 of them are
+The 6.1.0 archive holds 283 files. 276 of them are
 text you can read: PowerShell scripts, settings, documentation and the C# source of
 two small helpers, a game launcher and a timing benchmark. The pack builds those two
 on your PC when it needs them. One more file is the icon of the program.
@@ -197,7 +212,7 @@ unchanged so that the pack also works where GitHub does not open:
 |---|---|---|---|
 | PresentMon 2.5.1 by Intel | measuring frame times | [the author's release](https://github.com/GameTechDev/PresentMon/releases/tag/v2.5.1) | Intel Corporation |
 | GoInterruptPolicy 1.9.0 by spddl | viewing and editing interrupts by hand, optional | [the author's release](https://github.com/spddl/GoInterruptPolicy/releases/tag/v1.9.0) | none |
-| NVIDIA Profile Inspector 3.0.2.1 by Orbmu2k | the CS2 driver profile, NVIDIA cards only | [the author's release](https://github.com/Orbmu2k/nvidiaProfileInspector/releases/tag/v3.0.2.1) | none |
+| NVIDIA Profile Inspector 3.0.2.1 by Orbmu2k | viewing NVIDIA driver profiles by hand; the pack itself does not need it | [the author's release](https://github.com/Orbmu2k/nvidiaProfileInspector/releases/tag/v3.0.2.1) | none |
 
 To check them yourself, run this in the unpacked folder:
 
@@ -218,8 +233,11 @@ Their licenses are in `tools\THIRD-PARTY-LICENSES.txt`.
 
 ## What stays on your PC
 
-* No service, driver or tray program. Once the setup is done and you close the
-  window, only what is listed below can run.
+* No service and no driver. Once the setup is done and you close the window, only what
+  is listed below can run.
+* The icon next to the clock or the check at sign-in, only if you turned them on. One
+  shortcut in your startup folder starts them. While the icon is there, one PowerShell
+  process runs without administrator rights; the check at sign-in takes a few minutes.
 * Up to four scheduled tasks, all with CapyBooster in the name:
   * one comes with the *Safe* interrupt setting. At every sign-in it checks the
     interrupt layout without a window, puts it back if a driver update reset it, and
@@ -239,7 +257,8 @@ Their licenses are in `tools\THIRD-PARTY-LICENSES.txt`.
 
 The pack goes online for two things. At the start it asks this repository for the
 latest version and downloads it if you agree; `START.cmd -NoUpdateCheck` turns this
-check off. If one of the three programs is missing from `tools`, it downloads the
+check off. The icon next to the clock asks about a new version only if you turned that on
+in its menu. If one of the three programs is missing from `tools`, it downloads the
 same version from the author's GitHub release and deletes the file if the SHA-256
 does not match. The buttons to the makers' pages open in your browser.
 
@@ -256,8 +275,8 @@ with
   cannot stop an undo halfway.
 * Every module saves the old values before it writes, in the pack folder and in a
   machine-wide store, so deleting the folder keeps your way back.
-* One exception: the pack keeps no copy of your NVIDIA settings for CS2. They go
-  back to the factory ones, even if you had changed them yourself before.
+* One exception: if version 6.0.0 or older switched on the NVIDIA settings for CS2, they
+  go back to the factory ones. Those versions did not save your earlier values.
 * If you turned off Tamper Protection for the Defender setting, turn it back on
   yourself. Windows lets only a person do that.
 * A system restore point is the fallback. If Windows cannot create one, the pack

@@ -8,6 +8,65 @@ heading. The updater shows those headings before it installs anything.
 
 ---
 
+## 6.1.0 - 27 December 2026
+
+**Icon next to the clock.** It shows whether your settings are in place, whether a game
+started through CapyBooster is running and whether Windows is waiting for a restart. If
+settings have been reset, the icon tells you and opens them. It also opens your games,
+"Drivers and BIOS" and the main window. It is off at first, and the switch is in Settings.
+CapyBooster has to be installed in Windows. The price: while the icon is there, it takes up
+to 115 MB of memory. We have not tested it with FACEIT or Vanguard. Windows 11 hides the icon
+behind the arrow at first, so drag it onto the taskbar.
+
+**Check at Windows sign-in.** For those who do not want the icon. After you sign in, at most
+once a day, the program checks whether your settings have been reset, and it shows a message
+only if something is wrong. Off at first. CapyBooster has to be installed in Windows for this
+too.
+
+**"Apply again".** Every setting that is on has this button. You no longer have to switch the
+setting off, restart and switch it on. At the bottom of Settings there is one button for all
+of them, "Apply everything again". It rewrites what is on, even if you later changed it in
+Windows. The program notices some of those changes and lists them first, so you can decide
+what to write again. It cannot notice all of them. The button on a single setting writes at
+once, without a list. The button for all of them does not repeat the graphics card core pick
+or the program guards. What is off stays off.
+
+**You can see what is outdated.** Every setting now has a version. If your PC has an old one,
+the home screen names those settings and offers to update only them.
+
+**NVIDIA settings in the CapyBooster window.** On the "Drivers and BIOS" tab you can choose
+the graphics card power, a frame limit, vertical sync, the shader cache and ten more
+settings. Most of them can be set for all games or for one that you pick. The shader cache
+and G-SYNC are for all games only, low latency is for one game only. Everything starts at
+"Leave alone", and each setting shows its price. Set it back to "Leave alone", press "Apply",
+and the driver has what it had before CapyBooster. On a real card, an RTX 3080, we tested
+writing and undoing two of the settings. The rest are not tested on a real card yet.
+
+**Clean NVIDIA driver install.** Download the driver from the NVIDIA page and choose the
+file. The program checks the signature, and you tick what to install besides the driver:
+sound through the monitor, PhysX, NVIDIA App. Then the NVIDIA installer opens, and you go
+through its steps yourself. We have not tested a real install yet.
+
+**"Download DDU" button.** It opens the page of DDU's author. DDU removes the graphics driver
+completely, for when a new one will not install or you changed to another brand of card. The
+order of steps is written next to the button.
+
+**The NVIDIA profile for CS2 no longer erases your settings.** It used to replace the whole
+profile of the game, and undo set factory values. Now it changes five settings only, and undo
+brings back what you had. If version 6.0.0 or older switched the profile on, undo brings back
+factory values, because that version did not save your earlier ones. We have not tested this
+on a real card yet.
+
+**One card for the motherboard.** BIOS, chipset, network and Bluetooth used to be separate
+lines, although the page of the board has them all. Now, if the maker is known, there is one
+card.
+
+**The home screen does not jump.** A new card appears below the ones already on the screen,
+so a button does not move from under the mouse.
+
+**"My games" in the desktop menu opens.** In 6.0.0 the entry was there, but the list of games
+did not open. If you have the entry on, it repairs itself when you open CapyBooster.
+
 ## 6.0.0 - 26 December 2026
 
 **CapyBooster can be installed into Windows.** It appears in Start and in the list of

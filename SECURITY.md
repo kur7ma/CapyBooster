@@ -6,8 +6,13 @@
 
 CapyBooster is a set of PowerShell scripts that change Windows settings: the
 registry, the power plan, scheduled tasks, device interrupt policy. It runs with
-administrator rights. It installs no service and no driver, and it has no tray
-program.
+administrator rights. It installs no service, and no driver of its own. If you
+turn on the icon next to the clock or the check at sign-in, one shortcut in your startup
+folder starts them. They run without administrator rights and change nothing in Windows.
+
+The pack can start the NVIDIA installer that you downloaded. It checks the NVIDIA
+signature first and starts a copy of the file from a folder where only an administrator
+can write. It does not change the files in the package.
 
 It can leave up to four scheduled tasks. One runs at every sign-in as SYSTEM,
 without a window: it checks the interrupt layout, puts it back if a driver update
@@ -24,8 +29,9 @@ keep the settings, the copies for going back stay in
 `%ProgramData%\CapyBooster\kept`.
 
 Modules save the old values before they write, and every module that changes
-settings has its own undo step. The one exception is the NVIDIA profile for CS2: the
-pack keeps no copy of it, and undo returns it to the factory settings. The pack
+settings has its own undo step. The one exception is the NVIDIA profile for CS2 if
+version 6.0.0 or older switched it on: those versions kept no copy, and undo returns it
+to the factory settings. The pack
 creates a system restore point before a run. If Windows cannot create one, the run
 starts only with your consent.
 
@@ -64,7 +70,8 @@ Two things only, and you can see both in the code:
 
 * the update check: it downloads `version.json` and the changelog from this
   repository and, if you agree, the signed list and the archive. `START.cmd
-  -NoUpdateCheck` turns it off;
+  -NoUpdateCheck` turns it off. The icon next to the clock makes the same check only if
+  you turned it on in its menu;
 * a missing program: if one of the three is not in `tools`, the pack downloads the
   same version from the author's GitHub release and deletes the file if the SHA-256
   does not match.
@@ -106,8 +113,13 @@ see them.
 
 CapyBooster — набор скриптов PowerShell, которые меняют настройки Windows: реестр,
 схему электропитания, задачи планировщика, политику прерываний устройств. Он
-запускается с правами администратора. Ни службы, ни драйвера он не ставит, программы
-в трее у него нет.
+запускается с правами администратора. Ни службы, ни своего драйвера он не ставит. Если вы
+включили значок у часов или проверку при входе, их запускает один ярлык в вашей
+автозагрузке. Они работают без прав администратора и ничего в Windows не меняют.
+
+Пак может запустить установщик NVIDIA, который вы скачали. Сначала он проверяет подпись
+NVIDIA, а запускает копию файла из папки, куда может писать только администратор. Файлы
+пакета он не меняет.
 
 После него могут остаться до четырёх задач планировщика. Одна запускается при каждом
 входе в систему от имени SYSTEM, без окна: проверяет раскладку прерываний,
@@ -124,8 +136,9 @@ CapyBooster — набор скриптов PowerShell, которые меня�
 настройки, копии для возврата останутся в `%ProgramData%\CapyBooster\kept`.
 
 Модули сохраняют старые значения до записи, и у каждого модуля, который меняет
-настройки, есть свой шаг отката. Исключение одно, профиль NVIDIA для CS2: его копии
-у пака нет, и откат возвращает его к заводским настройкам. Перед началом пак создаёт
+настройки, есть свой шаг отката. Исключение одно, профиль NVIDIA для CS2, если его
+включала версия 6.0.0 или более ранняя: копии те версии не хранили, и откат возвращает
+его к заводским настройкам. Перед началом пак создаёт
 точку восстановления системы. Если Windows не может её создать, настройка начнётся
 только с вашего согласия.
 
@@ -164,7 +177,8 @@ PresentMon подписан Intel. У двух других и у самого �
 
 * проверка обновлений: она скачивает `version.json` и журнал изменений из этого
   репозитория, а если вы согласны, то и подписанный список с архивом. `START.cmd
-  -NoUpdateCheck` её выключает;
+  -NoUpdateCheck` её выключает. Значок у часов делает ту же проверку, только если вы
+  включили её в его меню;
 * недостающая программа: если одной из трёх нет в `tools`, пак скачивает ту же
   версию из релиза автора на GitHub и удаляет файл, если SHA-256 не сошёлся.
 
