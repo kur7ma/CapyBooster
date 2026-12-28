@@ -8,6 +8,103 @@ heading. The updater shows those headings before it installs anything.
 
 ---
 
+## 6.2.0 - 28 December 2026
+
+**The Settings tab no longer needs scrolling.** The cards sit on four shelves: "Safe", "Your
+choice", "Risky" and "Quick access". If the cards do not fit, turn the shelf's pages with the
+arrows, the mouse wheel or PageUp and PageDown. A dot on a shelf means it holds an unsaved
+change or a warning. The questions before "Optimize" are on the same kind of shelves.
+
+**"Drivers and BIOS" has shelves too.** There are two: "Graphics card" and "Motherboard and
+monitor". NVIDIA settings open on their own page. If you press "Back" without applying, your
+choices stay.
+
+**A quiet background on Home.** Stars or snow, and if you do not want one, choose "None" in
+the bottom right corner. It freezes by itself during a game, a measurement or tuning, on
+battery, and while you are in another window.
+
+**"Show me" hints.** Quick access cards have a short drawing of where the item appears and
+what to click. There are drawings for the clean driver install, DDU and entering the BIOS too.
+
+**"Close extra programs" in the icon next to the clock.** It closes the programs you do not
+need now and frees memory. The first time it shows a list: untick what you want to keep,
+Discord for example. Your choice is remembered, and from then on the button closes the rest at
+once, without questions. Unsaved work in the closed programs is lost. The game and the program
+it was started from stay open. CapyBooster does not close Windows, drivers, antivirus or
+services. It names the programs that run as administrator, and you close those yourself. When
+a new program appears, the list opens again. You can change it in "Icon settings", under
+"What to close".
+
+**"Clear memory" in the same place.** It drops the Windows cache and shows how much memory was
+available before and after. It usually does not change FPS: Windows gives the cache to
+programs by itself. To free memory, use "Close extra programs". The cleanup has to be turned on
+once in the settings, otherwise the button takes you there.
+
+**Clean NVIDIA driver install: you see what will be installed.** The list of parts comes from
+the file itself, and what you need is already ticked. Three buttons change the choice at once:
+"As recommended", "Driver only" and "Everything". NVIDIA App is not ticked at first, and when
+you tick it, you see what comes with it. If your sound goes through the graphics card and you
+untick the sound part, CapyBooster warns you. New GeForce drivers do not include NVIDIA
+Control Panel, it is installed from the Microsoft Store: the window says so before the
+install. After the install you see which parts are there. We have not tested a real install
+yet.
+
+**The language changes at once.** After you switch between RU and EN, every label is in the
+new language right away. Some words used to stay in the old one for a few seconds.
+
+**You can see your version.** It is at the bottom of Home, next to a "What's new" link. The
+page tells what changed in each version since 6.0.0 and works without the internet. After an
+update the link has a green dot until you open it.
+
+**A loading window without a frame.** You can drag it by any empty spot. If loading takes
+longer than 30 seconds, a "Close" button appears.
+
+**The window fits small screens.** On a 1366×768 laptop and on Full HD at 150% scaling the
+bottom buttons no longer go off the edge.
+
+**A setting you turned on no longer goes back to off.** This happened when it was already
+working in Windows before you turned it on in CapyBooster: the switch moved back by itself.
+Five settings were affected: "Fonts and notifications give way", "Windows sign-in gives way",
+"Group Windows services together", "Turn off CPU protections" and "Turn off Defender
+antivirus". Turn such a setting on once more and it will stay on. The first four correct
+themselves after the update if CapyBooster itself wrote them earlier and still has the record.
+
+**You can now turn such a setting off.** CapyBooster does not know what it was before, so it
+goes back to the Windows default, and the log says so. "Headroom for heavy games", "Precise
+timer in games", "No replay recording in the background" and "Turn off protection of DirectX 12
+games" now turn off too, even if they were already in place.
+
+**"Undo everything" keeps what was there before CapyBooster.** If a setting already worked that
+way before it, the setting stays, and the window names it at the end. To reset these settings to
+the Windows default too, tick the box in the question before the undo. It covers only what
+CapyBooster knows. If you change your mind later, run the undo again with the box ticked.
+
+**Undo records are protected.** Only an administrator can change them now. Records from earlier
+versions stay where they are and keep working.
+
+**Undo is more accurate.** The graphics card core choice and the interrupt layout can be undone in
+any order. The very first records of your settings are no longer lost when they move over from
+the program's old name.
+
+**An update no longer deletes an unpacked copy of the program.** This could happen if its folder
+was right inside Program Files under the name CapyBooster.
+
+**The taskbar icon menu does not disappear.** "My games", "Drivers and BIOS" and "Settings" stay
+in it even if you open CapyBooster from Start.
+
+**The "My games" icon in Start no longer gets lost.** CapyBooster could fail to recognize it,
+report it missing, and then remove it.
+
+**Steam and the report open with normal rights.** The administrator rights CapyBooster works with
+are no longer passed on to them.
+
+**"Update settings" does not ask twice.** After you pressed it, the "can be updated" card
+could come back for a short time although everything was already updated. Now it stays only
+if something could not be updated.
+
+**You can see why there is no Defender switch.** If Defender does not respond on your PC,
+Settings now says so on the "Risky" shelf. Before, the switch was simply missing.
+
 ## 6.1.0 - 27 December 2026
 
 **Icon next to the clock.** It shows whether your settings are in place, whether a game
