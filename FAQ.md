@@ -57,10 +57,18 @@ Defender off, nobody checks files and USB drives.
 
 ### Will it close my programs?
 
-Only if you tick "Close all third-party programs and services". Then the pack closes
-them by force, even with unsaved files, so save your work first. You see the list
-before the start and untick what you want to keep. The pack starts the services
-again afterwards. You open the programs yourself.
+Only if you ask for it. There are two places, and both close programs even with unsaved
+files, so save your work first:
+
+* **Before a setup**, if you tick "Close all third-party programs and services". You see
+  the list before the start and untick what you want to keep. The pack starts the
+  services again afterwards. You open the programs yourself.
+* **"Close extra programs" in the icon next to the clock.** The first time it shows the
+  list. After that it closes the ticked programs at once, without questions, and shows
+  the list again only when a new program appears in it. The running game, the program it
+  was started from, Windows, drivers, antivirus and services stay. The pack names the
+  programs that run as administrator, and you close those yourself. To change the list,
+  open "Icon settings", "What to close".
 
 "Restart automatically when needed" is a separate box. The pack shows a one-minute
 countdown before the restart, and you can cancel it.
@@ -92,6 +100,14 @@ use its right-click entries or its taskbar icon. During the setup you see no
 console; to look at it, use the "Show the console" link in Details.
 
 If the window does not open, you see the reason and an "Open in the console" button.
+
+### What does "Clear memory" do?
+
+It drops the Windows cache and shows how much memory was available before and after. It
+usually does not change FPS, because Windows gives the cache to programs by itself, and
+during a game it may cause a stutter. To free memory, use "Close extra programs". Both
+buttons are in the icon next to the clock. Before the first use you turn on "Memory
+cleanup on your command" in Settings.
 
 ---
 
@@ -244,6 +260,11 @@ and "Turn off CPU protections". Turn both off, press Apply and restart the PC.
 "Put Steam to sleep while you play" pauses Steam during a game. If it stayed paused,
 open "My games" and press "Wake Steam".
 
+### NVIDIA Control Panel is missing after a clean driver install
+
+New GeForce drivers do not include it. Install it from the Microsoft Store. The window
+says this before the install too.
+
 ### A new printer or camera does not work
 
 Check the switch "You install the drivers" in Settings. If it is on, Windows does
@@ -345,7 +366,8 @@ console" button.
 ### How do I undo one setting?
 
 Turn its switch off in Settings and press Apply. If you undid a setting, the pack
-does not turn it on again by itself.
+does not turn it on again by itself. If the pack has no record of the old value, for
+example because the setting already worked before the pack, it sets the Windows default.
 
 Each module folder also has its own `revert.ps1`, and the report prints the exact
 command next to every applied module:
@@ -360,8 +382,12 @@ Press "Undo everything" on the Results tab, or double-click `UNDO.cmd` next to
 `START.cmd`. Both return the settings to what they were before you first ran the
 pack. `START.cmd undo -Preview` shows the plan without touching anything.
 
-Three things to know:
+Four things to know:
 
+* Settings that already worked the same way before the pack stay, and the window names
+  them at the end. So do settings whose old value is not on record. To reset them to the
+  Windows default, tick the box in the question before the undo, or run the undo again
+  with the box ticked. It covers only the settings the pack knows.
 * If version 6.0.0 or older switched on the NVIDIA settings for CS2, they go back to the
   factory ones, not to your own: those versions did not save them. From 6.1.0 on you get
   your own back.

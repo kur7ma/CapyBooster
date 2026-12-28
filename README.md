@@ -37,7 +37,7 @@ games.
        alt="The CapyBooster window: the Optimize button, the questions before the start,
             the run, the results, the settings and the drivers page">
   <br>
-  <sub>The window of the pack with the data of a made-up PC. Nothing was applied during the recording.</sub>
+  <sub>The window of version 6.0.0 with the data of a made-up PC. Since 6.2.0 the settings are on shelves. Nothing was applied during the recording.</sub>
 </p>
 
 ## Download and run
@@ -68,10 +68,11 @@ and finishes.
 Press `p` there to go step by step: you can preview each step, skip it or run it.
 
 > [!NOTE]
-> We have not started real Steam games with 6.0.0 or 6.1.0 yet: automatic tests on
-> made-up games covered installing, uninstalling and starting games. Of the NVIDIA
-> settings, two are tested on a real card, an RTX 3080. The clean driver install is not
-> tested on a real PC yet. If something fails for you,
+> We have not started real Steam games with 6.0.0 or later yet: automatic tests on
+> made-up games covered installing, uninstalling and starting games. On a virtual
+> Windows 11 we tested the update from 6.1.0 to 6.2.0, and undo and uninstalling from the
+> console. Of the NVIDIA settings, two are tested on a real card, an RTX 3080. The clean
+> driver install is not tested on a real PC yet. If something fails for you,
 > [open an issue](https://github.com/kur7ma/CapyBooster/issues).
 
 ## Installing into Windows and uninstalling
@@ -110,8 +111,9 @@ the pack treats that folder as its own too.
 
 * **42 settings with a switch each.** For *Safe* settings the window shows what you
   gain, for *Your choice* and *Risky* (weaker Windows protection) what you pay.
-  Point at a setting to read the other half. The fourth group, *Quick access*, holds
-  icons and menu entries. You see only the settings that fit your PC.
+  Point at a setting to read the other half. Each group has its own shelf, so there is
+  nothing to scroll. The fourth shelf, *Quick access*, holds icons and menu entries, with
+  a drawing of where each one appears. You see only the settings that fit your PC.
 * **A measurement before and after**, three runs per point. The Results tab says
   *better*, *worse*, *no visible difference*, *unclear, measure again* or *cannot
   compare*, for example when one of the two runs was on battery. On a PC so quiet
@@ -135,9 +137,14 @@ the pack treats that folder as its own too.
   for all of them lists those it can notice first, but it cannot notice all. If an old version of the pack wrote a setting and there is a new
   one, the window offers to update it.
 * **An icon next to the clock.** It shows whether the settings are in place and whether a
-  game started through the pack is running, and it opens your games and the pack. Off at first, only for the
-  installed program. The price: up to 115 MB of memory. Not tested with FACEIT or
-  Vanguard.
+  game started through the pack is running, and it opens your games and the pack. Off at
+  first, only for the installed program. The price: up to 115 MB of memory. Not tested with
+  FACEIT or Vanguard. It has two buttons:
+  * **"Close extra programs"** frees memory. The first time you see a list and untick what
+    you want to keep. After that it closes the rest at once, and unsaved work in those
+    programs is lost. The running game and the program it was started from stay open.
+  * **"Clear memory"** drops the Windows cache and shows the numbers before and after. It
+    usually does not change FPS. You turn it on once in Settings.
 * **Tips with buttons.** A screen or memory that runs slower than it can, a graphics
   driver that is too old: the pack tells you, and a button opens the right Windows
   screen or the maker's page. For memory it restarts the PC straight into the BIOS,
@@ -147,8 +154,9 @@ the pack treats that folder as its own too.
   network and Bluetooth, the BIOS version, the refresh rate of the monitor and
   buttons to the official pages. You download the files yourself. The pack does
   not know whether there is a newer version and does not guess. It can install a
-  downloaded NVIDIA driver without the extra parts: it checks the signature, you tick
-  what you need, and the NVIDIA installer opens.
+  downloaded NVIDIA driver without the extra parts: it checks the signature, reads the list
+  of parts from the file and ticks what you need. NVIDIA App is not ticked. You change the
+  choice if you like, and the NVIDIA installer opens.
 * **An HTML report.** For each tweak it says what the tweak touches, what to expect
   and how sure we are (`measured`, `likely`, `disputed`, `unknown`). The undo
   command is next to every applied module. The pack has 176 of these tweak cards:
@@ -200,7 +208,7 @@ checks [later updates](#updating-and-language) itself.
 
 ### What is inside
 
-The 6.1.0 archive holds 283 files. 276 of them are
+The 6.2.0 archive holds 295 files. 288 of them are
 text you can read: PowerShell scripts, settings, documentation and the C# source of
 two small helpers, a game launcher and a timing benchmark. The pack builds those two
 on your PC when it needs them. One more file is the icon of the program.
@@ -244,14 +252,16 @@ Their licenses are in `tools\THIRD-PARTY-LICENSES.txt`.
     exits;
   * a one-time task continues the run after a restart;
   * one frees memory, if the cleanup is on. It has no schedule and runs only when
-    you start it yourself, with a command or your own shortcut;
+    you start it yourself, with a command, your own shortcut or the "Clear memory"
+    button of the icon next to the clock;
   * one runs game mode when you start a game through the pack, if you turned game
     mode on. It has no schedule either.
 * A small launcher runs next to a game that you start through the pack and closes
   together with it. For Steam games the pack writes it into the launch options.
 * Icons and right-click entries, only if you turned them on.
 * Copies of your old settings in the pack folder and in `%ProgramData%\CapyBooster`,
-  and the scripts of the tasks in `%ProgramFiles%\CapyBooster`. The program itself
+  where only an administrator can change them since 6.2.0, and the scripts of the tasks
+  in `%ProgramFiles%\CapyBooster`. The program itself
   is there too if you installed it, and the previous version until the new one
   opens.
 
@@ -273,6 +283,10 @@ with
 * **Everything:** "Undo everything" on the Results tab, or `UNDO.cmd` next to
   `START.cmd`. `START.cmd undo -Preview` prints the plan and changes nothing. You
   cannot stop an undo halfway.
+* "Undo everything" keeps a setting that already worked the same way before the pack, and
+  names it at the end. It also keeps a setting whose old value is not on record. To
+  reset both kinds to the Windows default, tick the box in the question before the undo.
+  It covers only the settings the pack knows.
 * Every module saves the old values before it writes, in the pack folder and in a
   machine-wide store, so deleting the folder keeps your way back.
 * One exception: if version 6.0.0 or older switched on the NVIDIA settings for CS2, they
@@ -306,6 +320,7 @@ pack adds CS2 without asking. Riot games cannot be added at all.
 
 At the start the pack checks for a new version, shows what changed and, if you
 agree, updates itself in place. Your measurements, saved settings and progress stay.
+Your version is at the bottom of Home, next to a "What's new" link.
 
 Updates are signed. Before it replaces any files, the pack checks the signature, the
 size and the SHA-256. It does not install a swapped or damaged archive, and the

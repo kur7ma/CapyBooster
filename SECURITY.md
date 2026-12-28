@@ -8,7 +8,9 @@ CapyBooster is a set of PowerShell scripts that change Windows settings: the
 registry, the power plan, scheduled tasks, device interrupt policy. It runs with
 administrator rights. It installs no service, and no driver of its own. If you
 turn on the icon next to the clock or the check at sign-in, one shortcut in your startup
-folder starts them. They run without administrator rights and change nothing in Windows.
+folder starts them. They run without administrator rights and do not change Windows
+settings. The icon has two buttons that act only when you press them: one closes the
+programs ticked in its list, the other starts the memory cleanup if you turned it on.
 
 The pack can start the NVIDIA installer that you downloaded. It checks the NVIDIA
 signature first and starts a copy of the file from a folder where only an administrator
@@ -27,6 +29,11 @@ If you install the pack into Windows, the program is in
 users of the PC can read it, including the reports in it. If you uninstall it and
 keep the settings, the copies for going back stay in
 `%ProgramData%\CapyBooster\kept`.
+
+Since 6.2.0 only an administrator can change the copies for going back in
+`%ProgramData%\CapyBooster`. After an update this applies once the new version has been
+opened. Steam and the report open with normal rights, without the administrator rights of
+the pack.
 
 Modules save the old values before they write, and every module that changes
 settings has its own undo step. The one exception is the NVIDIA profile for CS2 if
@@ -115,7 +122,9 @@ CapyBooster — набор скриптов PowerShell, которые меня�
 схему электропитания, задачи планировщика, политику прерываний устройств. Он
 запускается с правами администратора. Ни службы, ни своего драйвера он не ставит. Если вы
 включили значок у часов или проверку при входе, их запускает один ярлык в вашей
-автозагрузке. Они работают без прав администратора и ничего в Windows не меняют.
+автозагрузке. Они работают без прав администратора и настройки Windows не меняют. У
+значка две кнопки, и действуют они, только когда вы их нажали: одна закрывает программы,
+отмеченные в её списке, другая запускает очистку памяти, если вы её включили.
 
 Пак может запустить установщик NVIDIA, который вы скачали. Сначала он проверяет подпись
 NVIDIA, а запускает копию файла из папки, куда может писать только администратор. Файлы
@@ -134,6 +143,11 @@ NVIDIA, а запускает копию файла из папки, куда м
 `%ProgramFiles%\CapyBooster\app`. Менять её может только администратор, а читать,
 вместе с отчётами, могут и другие пользователи ПК. Если удалить программу и оставить
 настройки, копии для возврата останутся в `%ProgramData%\CapyBooster\kept`.
+
+С версии 6.2.0 копии для возврата в `%ProgramData%\CapyBooster` может менять только
+администратор. После обновления это действует, когда новая версия хотя бы раз открылась.
+Steam и отчёт открываются с обычными правами, без прав администратора, с которыми
+работает пак.
 
 Модули сохраняют старые значения до записи, и у каждого модуля, который меняет
 настройки, есть свой шаг отката. Исключение одно, профиль NVIDIA для CS2, если его
