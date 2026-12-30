@@ -80,8 +80,8 @@ Press `p` there to go step by step: you can preview each step, skip it or run it
 >   and works, but NVIDIA's own window reported an error;
 > * two of the fourteen NVIDIA settings are tested on a real card;
 > * the new "Radeon settings" page has not been tried on a real Radeon. The switch "Radeon
->   driver for games" was run on one card, an RX 6950 XT, and its driver refused one
->   setting of six;
+>   driver for games" was run three times on one card, an RX 6950 XT. The driver refused
+>   Wait for Vertical Refresh, and we do not know whether the other settings were written;
 > * CS2 is the only Steam game we have started through the pack;
 > * undo and uninstalling were tested on a virtual Windows 11, back in 6.2.0 and from the
 >   console, not with the buttons in the window.
