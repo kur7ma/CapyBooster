@@ -22,22 +22,21 @@
   <a href="https://github.com/kur7ma/CapyBooster/releases/latest/download/CapyBooster-latest.zip"><img src="https://img.shields.io/badge/Download-CapyBooster--latest.zip-2ea44f?style=for-the-badge" alt="Download CapyBooster-latest.zip"></a>
 </p>
 
-CapyBooster tunes Windows for games. You press one button, and it turns on the
-settings that suit your PC and keep Windows protection as it is. It asks about the
-rest once, before the start, with the gain and the cost next to each setting. Then
-it measures how evenly the PC responds and tells you, even when there is no
-difference.
+CapyBooster ("the pack" below) tunes Windows for games. You press one button, and it
+turns on the settings that suit your PC and keep Windows protection as it is. It asks
+about the rest once, before the start, with the gain and the cost next to each setting.
+It measures the small delays in how your PC responds before and after, and shows the
+result even when there is no difference.
 
 It is free, written in PowerShell, and it saves the old values before a change
-([one exception](#undo)). We do not promise you FPS: check the result in your own
+([the exceptions](#undo)). We do not promise you FPS: check the result in your own
 games.
 
 <p align="center">
   <img src="assets/window-en.gif" width="844"
-       alt="The CapyBooster window: the Optimize button, the questions before the start,
-            the run, the results, the settings and the drivers page">
+       alt="The CapyBooster window: the Optimize button, the questions before the start, the run, the results, the settings and the drivers page">
   <br>
-  <sub>The window of version 6.0.0 with the data of a made-up PC. Since 6.2.0 the settings are on shelves. Nothing was applied during the recording.</sub>
+  <sub>The window of version 6.2.1 with the data of a made-up PC. Nothing was applied during the recording.</sub>
 </p>
 
 ## Download and run
@@ -52,27 +51,42 @@ games.
 5. Press **Optimize**, tick what you want from the list and press **Start**. Not
    sure? Tick nothing.
 
-The pack creates a restore point, copies your current settings and asks nothing
-after that. The one exception is Defender: if you ticked it, the pack asks you at
-the very start to turn off Tamper Protection. The run takes 5 to 15 minutes. The
-screen may flicker while the pack looks for the best core for the graphics card.
+The pack creates a restore point, copies your current settings and asks nothing more
+until the run is over. The one exception is Defender: if you ticked it, the pack asks
+you at the very start to turn off Tamper Protection. The run takes 5 to 15 minutes. The
+screen may flicker while the pack works out which processor core should serve the
+graphics card.
 
 Changed your mind halfway? Press **Stop after this step**. The pack finishes the
 current step and stops, and you decide whether to continue later.
 
 Some settings need a restart. You choose before the start whether the pack may
 restart the PC by itself, with a minute to cancel. After you sign in, it opens again
-and finishes.
+and finishes. If you ran it from an ordinary folder without installing it, Windows asks
+for permission first.
+
+The first time, the window shows you around in eight steps. You can skip the tour and
+open it later with the question mark at the top.
 
 **For advanced users:** `START.cmd expert` opens the same settings in the console.
 Press `p` there to go step by step: you can preview each step, skip it or run it.
 
 > [!NOTE]
-> We have not started real Steam games with 6.0.0 or later yet: automatic tests on
-> made-up games covered installing, uninstalling and starting games. On a virtual
-> Windows 11 we tested the update from 6.1.0 to 6.2.0, and undo and uninstalling from the
-> console. Of the NVIDIA settings, two are tested on a real card, an RTX 3080. The clean
-> driver install is not tested on a real PC yet. If something fails for you,
+> Some of 6.2.1 is not tested on real PCs yet:
+>
+> * the return of settings after a new driver is tested only automatically, with no real
+>   graphics card and no restart;
+> * the clean NVIDIA driver install was done once, on an RTX 3080. The driver is installed
+>   and works, but NVIDIA's own window reported an error;
+> * two of the fourteen NVIDIA settings are tested on a real card;
+> * the new "Radeon settings" page has not been tried on a real Radeon. The switch "Radeon
+>   driver for games" was run on one card, an RX 6950 XT, and its driver refused one
+>   setting of six;
+> * CS2 is the only Steam game we have started through the pack;
+> * undo and uninstalling were tested on a virtual Windows 11, back in 6.2.0 and from the
+>   console, not with the buttons in the window.
+>
+> If something fails for you,
 > [open an issue](https://github.com/kur7ma/CapyBooster/issues).
 
 ## Installing into Windows and uninstalling
@@ -109,60 +123,123 @@ the pack treats that folder as its own too.
 
 ## What you get
 
-* **42 settings with a switch each.** For *Safe* settings the window shows what you
-  gain, for *Your choice* and *Risky* (weaker Windows protection) what you pay.
-  Point at a setting to read the other half. Each group has its own shelf, so there is
-  nothing to scroll. The fourth shelf, *Quick access*, holds icons and menu entries, with
-  a drawing of where each one appears. You see only the settings that fit your PC.
-* **A measurement before and after**, three runs per point. The Results tab says
+### 42 settings with a switch each
+
+They are on four shelves: *Safe*, *Your choice*, *Risky* and *Quick access*, which holds
+icons and menu entries. You see only the ones that fit your PC.
+
+Each setting has a card. On the *Safe* shelf it says what you gain, on *Your choice* and
+*Risky* what you pay. Point at a card, and a tip shows the other side. *Risky* settings weaken Windows
+protection. Some cards have a "Show me" button: it opens a drawing of what will change or
+where to click. A switch changes nothing in Windows by itself: the Apply button does.
+
+### An icon next to the clock notices when settings are gone
+
+<p align="center">
+  <img src="assets/tray-en.gif" width="844"
+       alt="The icon next to the clock: a new driver erased some settings, the small window names them and opens the pack to bring them back">
+  <br>
+  <sub>The driver and the PC in the recording are made up.</sub>
+</p>
+
+A Windows update or a new driver can erase some of the settings. The icon notices this,
+names what is gone and opens the pack, where one button brings it back. The icon itself
+brings nothing back. Without the icon the pack makes the same check when you open it. It
+cannot check all of the settings.
+
+If a driver erased the settings, the pack brings back only those and keeps your own
+changes. After a Windows update it cannot always tell your change from a reset, so read
+the list before you bring anything back. If the settings of the network card have to come
+back, the internet drops for a few seconds.
+
+The icon also shows whether a game started through the pack is running, and it opens "My
+games". It is off at first and works only if you
+[install the program](#installing-into-windows-and-uninstalling). It takes up to 115 MB of
+memory. It is not tested with FACEIT or Vanguard. You can do without it and turn on only
+the check at Windows sign-in. The small window of the icon has two more buttons:
+
+* **"Close extra programs"** frees memory. The first time you see a list and untick what
+  you want to keep. After that it closes the rest at once, without asking, and unsaved
+  work in those programs is lost. The running game and the program it was started from
+  stay open.
+* **"Clear memory"** drops the Windows cache and shows how much memory programs could use
+  before and after. It usually does not change FPS. Turn it on in Settings before the first use.
+
+### My games
+
+<p align="center">
+  <img src="assets/games-en.gif" width="844"
+       alt="The My games window: the list of games, adding a game and the anti-cheat warning">
+  <br>
+  <sub>The games in the recording are made up.</sub>
+</p>
+
+Games from this list start in game mode and on their own cores, if you turned those
+settings on. You choose what game mode does. For example, "Pause extras while you play"
+stops Windows Search and some services, and they start again when you close the game.
+
+Installed Steam games appear in the list by themselves, and you still start them from
+Steam. You add others by file, by shortcut or from the running programs, and start them
+from "My games" or with a shortcut the pack makes.
+
+### Drivers, BIOS and graphics settings
+
+<p align="center">
+  <img src="assets/drivers-en.gif" width="844"
+       alt="The Drivers and BIOS tab: driver versions, the page of NVIDIA settings and the choice of driver parts">
+  <br>
+  <sub>The hardware in the recording is made up.</sub>
+</p>
+
+The tab shows the driver versions of the graphics card, chipset, network and Bluetooth,
+the BIOS version and the refresh rate of the monitor. The buttons open the official
+pages, and you download the files yourself. The pack does not know whether there is a
+newer version and does not guess.
+
+* **NVIDIA:** fourteen settings on a page of their own, among them a frame limit, vertical
+  sync and the shader cache. Everything starts at "Leave alone". One more switch changes
+  five settings for CS2.
+* **Radeon:** Anti-Lag, a frame limit, Chill, Boost, Fluid Motion Frames, sync and image
+  sharpening, for all games at once. You see what is set now and what it will cost you.
+  The pack turns off the settings that do not work together with your choice and names
+  them. If you would rather not choose, there is a switch, "Radeon driver for games".
+* **Clean install of an NVIDIA driver.** The pack checks the signature of the file you
+  downloaded, reads the list of parts from it and ticks everything except NVIDIA App. You
+  change the choice if you like, and the NVIDIA installer opens. If you leave "Bring
+  CapyBooster settings back after the install" ticked, they come back by themselves. A
+  restart can erase a few more: open the pack after it.
+
+### Measurement and report
+
+* **A measurement before and after**, three runs each time. The Results tab says
   *better*, *worse*, *no visible difference*, *unclear, measure again* or *cannot
-  compare*, for example when one of the two runs was on battery. On a PC so quiet
-  that the instrument resolves nothing, the pack skips these measurements and tells
+  compare*, for example when one of the two was made on battery. If the delays on your
+  PC are too small for the tool to detect, the pack skips these measurements and tells
   you why.
-* **My games.** A list of the games that start in game mode and on their own cores,
-  if you turned those settings on. Installed Steam games appear by themselves. You
-  add others by file, by shortcut or from the running programs.
-* **Profiles** for Counter-Strike 2, Valorant, Apex Legends and Delta Force: the
-  pack finds the installed game and gives priority to its real executable.
-* **Driver settings.** For AMD Radeon a switch turns them on, in every game. For NVIDIA
-  a switch changes five settings in CS2, and on the "Drivers and BIOS" tab you can choose
-  fourteen more: a frame limit, vertical sync, the shader cache and others. Everything
-  there starts at "Leave alone".
-* **A look after Windows updates.** When you open the pack, it names the settings
-  that an update turned off and brings them back with one button. It cannot check
-  all of them. It watches in the background only if you turned on the icon next to the
-  clock or the check at Windows sign-in. Both need the installed program.
-* **"Apply again".** You can write one setting, or all that are on, once more without
-  switching them off. Changes you made in Windows since then are overwritten: the button
-  for all of them lists those it can notice first, but it cannot notice all. If an old version of the pack wrote a setting and there is a new
-  one, the window offers to update it.
-* **An icon next to the clock.** It shows whether the settings are in place and whether a
-  game started through the pack is running, and it opens your games and the pack. Off at
-  first, only for the installed program. The price: up to 115 MB of memory. Not tested with
-  FACEIT or Vanguard. It has two buttons:
-  * **"Close extra programs"** frees memory. The first time you see a list and untick what
-    you want to keep. After that it closes the rest at once, and unsaved work in those
-    programs is lost. The running game and the program it was started from stay open.
-  * **"Clear memory"** drops the Windows cache and shows the numbers before and after. It
-    usually does not change FPS. You turn it on once in Settings.
-* **Tips with buttons.** A screen or memory that runs slower than it can, a graphics
-  driver that is too old: the pack tells you, and a button opens the right Windows
-  screen or the maker's page. For memory it restarts the PC straight into the BIOS,
-  if the PC can do that. First the pack asks you and reminds you what to save and
-  where to find the recovery key.
-* **The "Drivers and BIOS" tab.** Driver versions of the graphics card, chipset,
-  network and Bluetooth, the BIOS version, the refresh rate of the monitor and
-  buttons to the official pages. You download the files yourself. The pack does
-  not know whether there is a newer version and does not guess. It can install a
-  downloaded NVIDIA driver without the extra parts: it checks the signature, reads the list
-  of parts from the file and ticks what you need. NVIDIA App is not ticked. You change the
-  choice if you like, and the NVIDIA installer opens.
 * **An HTML report.** For each tweak it says what the tweak touches, what to expect
-  and how sure we are (`measured`, `likely`, `disputed`, `unknown`). The undo
-  command is next to every applied module. The pack has 176 of these tweak cards:
-  171 in 34 modules and 5 in the experiments.
+  and how sure we are (`measured`, `likely`, `disputed`, `unknown`). A tweak here is one
+  single change to Windows. One setting often makes several, so there are more tweaks
+  than settings: 183 in all. Of these, 178 are in 35 groups (modules) and 5 belong to the
+  experiments. The undo command is next to every group you applied.
 * **Three experiments** to run by hand if you want to test a popular tweak yourself:
   TimerTool, turning off multiplane overlay, turning off memory compression.
+
+### Also in the window
+
+* **"Apply again".** You can apply one setting, or all that are on, once more without
+  switching them off. This overwrites the changes you made in Windows since then. The
+  button for all settings first lists the changes it noticed, but it cannot notice all of
+  them. If an old version of the pack turned a setting on, and there is now a newer form
+  of that setting, the window offers to update it.
+* **Tips with buttons.** If your screen or memory runs slower than it could, or your
+  graphics driver is too old for fast game loading, the pack tells you, and a button opens
+  the right Windows screen or the maker's page. For memory it restarts the PC straight
+  into the BIOS, if the PC can do that. First the pack asks you and reminds you what to
+  save and where to find the recovery key.
+* **Game profiles.** The setting "The game comes first" knows Counter-Strike 2, Valorant,
+  Apex Legends and Delta Force: it finds the installed game and gives priority to its real
+  executable. You do not need to add them to "My games" for that (and Valorant cannot be
+  added there).
 
 Two settings used to turn on by themselves and now wait for your decision:
 
@@ -208,7 +285,7 @@ checks [later updates](#updating-and-language) itself.
 
 ### What is inside
 
-The 6.2.0 archive holds 295 files. 288 of them are
+The 6.2.1 archive holds NNN files. NNN of them are
 text you can read: PowerShell scripts, settings, documentation and the C# source of
 two small helpers, a game launcher and a timing benchmark. The pack builds those two
 on your PC when it needs them. One more file is the icon of the program.
@@ -283,16 +360,21 @@ with
 * **Everything:** "Undo everything" on the Results tab, or `UNDO.cmd` next to
   `START.cmd`. `START.cmd undo -Preview` prints the plan and changes nothing. You
   cannot stop an undo halfway.
-* "Undo everything" keeps a setting that already worked the same way before the pack, and
-  names it at the end. It also keeps a setting whose old value is not on record. To
-  reset both kinds to the Windows default, tick the box in the question before the undo.
-  It covers only the settings the pack knows.
-* Every module saves the old values before it writes, in the pack folder and in a
-  machine-wide store, so deleting the folder keeps your way back.
+* If a setting was already like that before the pack, "Undo everything" leaves it as it is
+  and names it at the end. It also leaves a setting whose old value is not on record. To
+  reset these settings to the Windows default too, tick the box in the question before the
+  undo. It covers only the settings the pack knows.
+* Personal Windows settings come back only for the account you run the undo from. If some
+  were changed under another account, the pack says so: sign in there and run the undo
+  again.
+* If you turned on memory integrity in Windows yourself, neither the undo nor uninstalling
+  the pack turns it off.
+* Before a change the pack saves the old values in two places: its own folder and a shared
+  place on this PC. So you can go back even if you delete the folder.
 * One exception: if version 6.0.0 or older switched on the NVIDIA settings for CS2, they
   go back to the factory ones. Those versions did not save your earlier values.
 * If you turned off Tamper Protection for the Defender setting, turn it back on
-  yourself. Windows lets only a person do that.
+  yourself: Windows does not let programs do that.
 * A system restore point is the fallback. If Windows cannot create one, the pack
   says so and starts only if you agree to go on without it.
 
@@ -308,13 +390,14 @@ with
 The pack leaves Secure Boot and TPM alone. Two *Risky* settings can stop Valorant
 and FACEIT games from starting: "Turn off kernel protection (VBS)" and "Turn off CPU
 protections". The pack does not touch either unless you tick it, and the window says
-this next to the switch. Leave them alone if you play there.
+this next to the switch. If you play Valorant or on FACEIT, do not turn them on.
 
 Anti-cheat developers do not promise that starting a game through another program is
 allowed. We found no direct ban on it, but we cannot guarantee you will not be
-penalised. The window recognises Easy Anti-Cheat and BattlEye and warns you before
-it adds such a game to "My games". It does not recognise other anti-cheats, and the
-pack adds CS2 without asking. Riot games cannot be added at all.
+penalised. The window recognises Easy Anti-Cheat, BattlEye, ACE, EA AntiCheat, GameGuard
+and Ricochet and asks you before it adds such a game to "My games". It may not recognise
+other anti-cheats. The pack adds CS2 without asking; the "My games" window asks about it
+only if the FACEIT anti-cheat is on the PC. Riot games cannot be added at all.
 
 ## Updating and language
 

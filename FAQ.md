@@ -90,7 +90,8 @@ for the best core for the graphics card. It takes up to 10 minutes, the screen
 flickers meanwhile, and it needs nothing from you.
 
 Some settings start working only after a restart. Sign in after it, and the window
-opens and finishes the run.
+opens and finishes the run. If you run the pack from its folder without installing it,
+Windows asks for permission first: answer "Yes".
 
 ### A black window still flashes. Is that normal?
 
@@ -232,11 +233,12 @@ itself can start them.
 
 ### My game has anti-cheat. Can I add it?
 
-The window recognises Easy Anti-Cheat and BattlEye, warns you and leaves the choice
-to you. It does not recognise other anti-cheats, and the pack adds CS2 without
-asking. Anti-cheat developers do not promise that starting a game through another
-program is allowed. We found no direct ban, but we cannot guarantee you will not be
-penalised. If the game does not start, switch it off in "My games".
+The window recognises Easy Anti-Cheat, BattlEye, ACE, EA AntiCheat, GameGuard and
+Ricochet, warns you and leaves the choice to you. It may not recognise other anti-cheats.
+The pack adds CS2 without asking; the "My games" window asks about it only if the FACEIT
+anti-cheat is on the PC. Anti-cheat developers do not promise that starting a game through
+another program is allowed. We found no direct ban, but we cannot guarantee you will not
+be penalised. If the game does not start, switch it off in "My games".
 
 ### I turned on a right-click entry and do not see it
 
@@ -295,8 +297,8 @@ on a hybrid Intel processor a game lost a noticeable share of its frames, and
 Explorer opened folders noticeably slower.
 
 If you turn the setting on, the pack adds the launcher to your Steam games itself.
-It leaves out games with Easy Anti-Cheat or BattlEye. Those would run on the slow
-cores, so add them one by one in "My games", as well as games from outside Steam.
+It leaves out the games where it recognises an anti-cheat, except CS2. Those would run on
+the slow cores, so add them one by one in "My games", as well as games from outside Steam.
 
 ### Windows feels slower, and folders open with a delay
 
