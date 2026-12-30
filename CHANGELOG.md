@@ -8,6 +8,126 @@ heading. The updater shows those headings before it installs anything.
 
 ---
 
+## 6.2.1 - 30 December 2026
+
+**A new driver no longer undoes your CapyBooster settings.** Installing an NVIDIA, Radeon or network
+card driver can erase some of the settings, sometimes only after the restart. CapyBooster now notices
+both, even if you have not opened the window yet, names what was erased and brings it all back with
+one button. If you install the NVIDIA driver
+from the CapyBooster window, its settings come back on their own: there is a checkbox for it.
+CapyBooster leaves alone what you changed yourself. The internet drops for a few seconds while the
+network card settings come back.
+
+**A guide to the window.** On the first start CapyBooster shows you around in eight steps: the
+shelves, the cards, "Apply", the report and undo. You can skip the guide and open it again later
+with the question mark in the header.
+
+**Drawings for the settings.** There are 22 new drawings: click "Show me" next to a setting, a question
+or a tip. They show what will change or where to click in Windows.
+
+**The windows have their own header.** Instead of the Windows title bar, CapyBooster has a header in
+the colour of the window. The main window keeps its three buttons, and "My games" and "Close extra
+programs" have only the cross.
+
+**The check reads the driver itself.** If the NVIDIA settings or the graphics card core were
+lost, it says so. Before, it could report that everything was in place.
+
+**"Clear memory" works on a busy PC too.** Under load the button used to wait for a long time
+and then show an error. Now the clearing does not wait in line, and if the PC is still too busy,
+the window says so. If you already use it, there is nothing to set up again.
+
+**Each Windows account gets its own settings back.** If CapyBooster was used from two accounts
+on one PC, undoing it in one no longer touches the personal settings of the other. If some
+settings belong to another account, CapyBooster says so.
+
+**A folder from another PC.** If you bring CapyBooster over from another PC, its records of
+that PC's earlier settings are not used on this one. If the records are old and carry a different
+PC name, CapyBooster asks once whether you renamed this PC. Until you answer, it neither uses nor
+deletes them.
+
+**Undo works after a hardware change.** If a graphics card or network adapter was removed or
+replaced, the undo still finishes and names what can no longer be put back. It also finds a
+network adapter after its connection was renamed.
+
+**Undoing the core layout.** Undoing the interrupt layout restores what was there before
+CapyBooster, even if the step was turned on twice, and keeps the core found for the graphics
+card by the core test. After that test the card starts using the chosen core right away.
+
+**Memory integrity.** If you turned it on in Windows yourself, "Undo everything" and
+uninstalling CapyBooster will not turn it off.
+
+**CS2 video for two Steam accounts.** Undo returns the earlier settings to both accounts and
+leaves alone what you changed in the game later.
+
+**"My games"** no longer mixes up Steam accounts. Games with ACE, EA AntiCheat, GameGuard or
+Ricochet are not added on their own: CapyBooster asks first.
+
+**Two games in a row.** A second game started right after the first one gets its game session
+too. A service that did not start after a game is no longer forgotten: CapyBooster tries again
+and shows it in the check.
+
+**Games with their own launch options.** A game that already has its own command in the Steam
+launch options now starts through CapyBooster too. The options reach the game unchanged, even
+with characters such as & and %. To move games you have already set up to the new way of
+starting, press "Apply everything again" in Settings: Steam closes and opens again by itself.
+After separate cores are turned off, the game gets all cores and threads again.
+
+**Printing in the service presets.** Balanced and Aggressive no longer touch the print service.
+If you turned one of them on earlier and your printer does not print, turn "Fewer background
+services" off and on again.
+
+**Scheduled tasks.** In new Windows builds the task that collects compatibility data has a
+different name, and "Fewer background tasks" missed it. If you already turned this on, press
+"Apply again" on its card.
+
+**Installing the NVIDIA driver.** CapyBooster tells you which option to choose in the NVIDIA
+window if you do not want NVIDIA App. If NVIDIA reports a failure but the new driver is already
+running, it tells you there is no need to install it again. A graphics card without a driver now
+shows up in "Drivers and BIOS" too.
+
+**Radeon settings right in the window.** On PCs with a Radeon card, the Drivers and BIOS page now has
+a "Radeon settings" card: Anti-Lag, frame limit, Chill, Boost, Fluid Motion Frames, sync and picture
+sharpness. It shows what is set now and what each change costs. Only what you choose is changed, for
+all games at once. Settings that do not work together with your choice are turned off and named. Set a
+list back to "Leave alone" and the earlier value returns. We have not changed settings on a real
+Radeon yet, so if something goes wrong, please tell us.
+
+**Radeon.** If the driver refuses one of the settings, CapyBooster names it and keeps the rest
+on. If it refuses to force VSync off but leaves the choice to the game, the step counts as done:
+turn VSync off in the game itself.
+
+**Tips for Radeon.** CapyBooster now tells you when FreeSync or Resizable BAR is not working and
+where to turn it on. It also tells you when the driver adds its own frames (AMD Fluid Motion
+Frames): in shooters it is best turned off. It changes none of this itself. "Drivers and BIOS" has a
+new card about a clean AMD driver install.
+
+**One memory module.** If a desktop PC has only one, a tip explains what a second one gives.
+
+**Continuing after a restart.** If you run CapyBooster from an ordinary folder without
+installing it, Windows asks for permission after you sign in, and then the setup continues.
+Nothing changes for the installed program.
+
+**A disconnected Steam drive** no longer stops you from turning settings on and off.
+
+**A step that could not change anything** is no longer marked as done: you see the error and
+the reason.
+
+**More honest measurements.** CapyBooster says "better" or "worse" only when the difference is
+larger than the usual spread between runs. If a measurement failed, it says so instead of using
+the previous result. The report no longer says that settings are on when none are.
+
+**A more accurate check.** It compares the values in Windows with the ones CapyBooster set. PCs
+with Intel but without Dynamic Tuning, and PCs where you turned virtualization-based protection
+on yourself, no longer get needless warnings. Restore point storage is checked on Windows in any
+language.
+
+**Leftovers of old optimizers.** CapyBooster no longer mistakes your own startup.bat for one of
+them. Undo returns every file taken from the Startup folder, not only shortcuts.
+
+**Narrow window.** "Turn all on" in Settings no longer covers the "Quick access" shelf.
+
+**The guides** describe the first screen as it looks now.
+
 ## 6.2.0 - 28 December 2026
 
 **The Settings tab no longer needs scrolling.** The cards sit on four shelves: "Safe", "Your
