@@ -285,7 +285,7 @@ checks [later updates](#updating-and-language) itself.
 
 ### What is inside
 
-The 6.2.1 archive holds NNN files. NNN of them are
+The 6.2.1 archive holds 313 files. 306 of them are
 text you can read: PowerShell scripts, settings, documentation and the C# source of
 two small helpers, a game launcher and a timing benchmark. The pack builds those two
 on your PC when it needs them. One more file is the icon of the program.
