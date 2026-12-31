@@ -62,7 +62,8 @@ files, so save your work first:
 
 * **Before a setup**, if you tick "Close all third-party programs and services". You see
   the list before the start and untick what you want to keep. The pack starts the
-  services again afterwards. You open the programs yourself.
+  services again afterwards. You open the programs yourself. After a restart in the
+  middle of a setup it closes them again only if there is still something to measure.
 * **"Close extra programs" in the icon next to the clock.** The first time it shows the
   list. After that it closes the ticked programs at once, without questions, and shows
   the list again only when a new program appears in it. The running game, the program it
@@ -337,6 +338,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File "troubleshooting\Check-Stale
 The pack writes its path into scheduled tasks, into the registry and into Steam
 launch options. An update rewrites the files in place, and those paths stay right.
 If you unpack into a new folder, they point at the old one.
+
+Steam games do not need the console. If an old version still starts some of them, the
+window of the new one lists them under "Tips" and has a "Switch to this version" button.
+Steam has to be closed for that. Your own launch options stay.
 
 The old folder can also keep working without a sign: the task that restores the
 interrupt layout runs at every sign-in without a window, and it may bring back the

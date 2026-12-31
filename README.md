@@ -72,8 +72,10 @@ open it later with the question mark at the top.
 Press `p` there to go step by step: you can preview each step, skip it or run it.
 
 > [!NOTE]
-> Some of 6.2.1 is not tested on real PCs yet:
+> Some of 6.2.2 is not tested on real PCs yet:
 >
+> * switching Steam games from an old version of the pack to the new one is tested only
+>   automatically, without a real Steam;
 > * the return of settings after a new driver is tested only automatically, with no real
 >   graphics card and no restart;
 > * the clean NVIDIA driver install was done once, on an RTX 3080. The driver is installed
@@ -83,8 +85,9 @@ Press `p` there to go step by step: you can preview each step, skip it or run it
 >   driver for games" was run three times on one card, an RX 6950 XT. The driver refused
 >   Wait for Vertical Refresh, and we do not know whether the other settings were written;
 > * CS2 is the only Steam game we have started through the pack;
-> * undo and uninstalling were tested on a virtual Windows 11, back in 6.2.0 and from the
->   console, not with the buttons in the window.
+> * installing, updating from 6.2.1, undo and uninstalling were tested on a virtual
+>   Windows 11. Undo was started with the button in the window, uninstalling only from the
+>   console.
 >
 > If something fails for you,
 > [open an issue](https://github.com/kur7ma/CapyBooster/issues).
@@ -285,7 +288,7 @@ checks [later updates](#updating-and-language) itself.
 
 ### What is inside
 
-The 6.2.1 archive holds 313 files. 306 of them are
+The 6.2.2 archive holds 314 files. 307 of them are
 text you can read: PowerShell scripts, settings, documentation and the C# source of
 two small helpers, a game launcher and a timing benchmark. The pack builds those two
 on your PC when it needs them. One more file is the icon of the program.

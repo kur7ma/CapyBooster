@@ -8,6 +8,79 @@ heading. The updater shows those headings before it installs anything.
 
 ---
 
+## 6.2.2 - 31 December 2026
+
+**Steam games no longer get stuck on an old version.** If you unpacked a new CapyBooster next to the old
+one, some games could keep starting through the old version. "Tips" now shows which games these are and
+has a "Switch to this version" button. Your own launch options stay. If you keep two copies on purpose,
+you can hide the tip.
+
+**The true reason when a service did not stop.** For services of third-party programs, such as a VPN, the
+report could say "did not close even when forced", although CapyBooster never forces them. It now says
+what really happened: the service did not stop, or Windows started it again by itself. If such a service
+takes a moment to stop, CapyBooster no longer takes that for a refusal.
+
+**No more false warning after a restart.** If the PC restarted in the middle of the setup, CapyBooster
+could take its own note about continuing for a trace of another copy and advised you to remove it. Now it
+recognises its own note. It still warns you about a second copy of CapyBooster on this PC.
+
+**Programs no longer close for nothing after the restart.** With "Close all third-party programs and
+services" ticked, CapyBooster closed them again after the restart even when no measurements were left.
+Programs such as AMD Adrenalin then stayed closed. Now it closes them after the restart only if there is
+still something to measure.
+
+**The icon by the clock is lighter.** It takes about 40 MB less memory and half the processor time. It
+notices games, setup and news as quickly as before. How much memory you get back depends on your
+processor. After the update you will see it from the next sign-in to Windows.
+
+**Steam games start more reliably.** A game starts even when CapyBooster could not read the processor
+cores. Launch options you typed in Steam just before the setup are no longer lost. If CapyBooster cannot
+save a copy of them first, it leaves them alone. An empty settings file of an old Steam account no longer
+blocks the game list. If your own program stands before the game in Steam, it now starts in the game's
+folder.
+
+**"My games" sees a new game right away.** A Steam game installed while the window is open can be added
+without closing it.
+
+**Game session on a busy PC.** It now turns on in time even when the processor is loaded. Apply this
+setting again for that to work.
+
+**Undo takes better care of your settings.** If the power goes out while your earlier settings are being
+saved, they are not lost. If such a record is damaged anyway, "Undo everything" names it and takes the
+earlier settings from other saved copies, if there are any. Undo no longer switches on a network card that
+you had switched off. More registry branches are saved before the first changes: graphics, memory, games
+and privacy were added.
+
+**Undo from any folder.** `UNDO.cmd` also works when the folder name has % or ^ in it.
+
+**The window says more exactly what happened.** When a mandatory step fails, the result no longer says
+"the rest is done": it says that the next steps did not start. If you stop the setup after such a step,
+the result names it. If updating the installed copy fails, the window says that the copy may be only
+partly updated. "Not touched" no longer lists settings your PC does not have. A minimized window that you
+close in the middle of work comes back and shows its question.
+
+**The console remembers your choice after a restart.** If you chose to run everything without questions at
+one of the steps, CapyBooster continues that way after a restart.
+
+**The check and the report give less needless advice.** DDR5-6000 and faster memory with its profile on no
+longer gets a warning that the profile is off. The report no longer offers commands that do not work on
+your PC and says why instead. The check shows whether "Fewer background services" and "Fewer background
+tasks" are applied. A home PC with a work account is no longer taken for a company-managed one without a
+reason.
+
+**More honest measurements.** If the game froze for a second or longer, the measurement and the report say
+so. The graphics card core search keeps a core only when every core was measured at least twice. If a
+search in a game will only measure and keep nothing, it says so before it starts. A cut-off download of a
+measuring tool no longer counts as installed.
+
+**Memory compression with 16 GB.** Turning it off on such a PC now needs a separate confirmation: there it
+only hurts.
+
+**Diagnostics archive.** It no longer keeps part of the name of another user of this PC.
+
+**English text in the English version.** The report, the check and the updater no longer show Russian
+lines there. The update itself will speak English from the next time on.
+
 ## 6.2.1 - 30 December 2026
 
 **A new driver no longer undoes your CapyBooster settings.** Installing an NVIDIA, Radeon or network
